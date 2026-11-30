@@ -1,6 +1,6 @@
 # Fast-track QA mastery for beginners
 
-Work through one automation module each week for 18 weeks. In each module, study the topics, try a worked example, and save the practice assignment as evidence of completion. Start with one programming language for the coding exercises.
+Work through one automation module each week for 20 weeks. In each module, study the topics, try a worked example, and save the practice assignment as evidence of completion. Start with one programming language for the coding exercises.
 
 - [ ] **Week 1** · [SDLC & Test Engineering](modules/00-sdlc-test-engineering.md)
 - [ ] **Week 2** · [Foundations](modules/01-foundations.md)
@@ -16,10 +16,12 @@ Work through one automation module each week for 18 weeks. In each module, study
 - [ ] **Week 12** · [Non-Functional Testing](modules/11-non-functional-testing.md)
 - [ ] **Week 13** · [Microservices Testing](modules/12-microservices-testing.md)
 - [ ] **Week 14** · [Test Automation System Design](modules/13-test-automation-system-design.md)
-- [ ] **Week 15** · [AI-Augmented QA](modules/14-ai-augmented-qa.md)
-- [ ] **Week 16** · [Autonomous QA Pipelines](modules/15-autonomous-qa-pipelines.md)
-- [ ] **Week 17** · [AI Testing & LLM Evaluation](modules/16-ai-testing-llm-evaluation.md)
-- [ ] **Week 18** · [Interview Prep](modules/17-interview-prep.md)
+- [ ] **Week 15** · [ETL/ELT Data-Pipeline Testing](modules/13a-etl-elt-data-pipeline-testing.md)
+- [ ] **Week 16** · [Cloud Integration Testing](modules/13b-cloud-integration-testing.md)
+- [ ] **Week 17** · [AI-Augmented QA](modules/14-ai-augmented-qa.md)
+- [ ] **Week 18** · [Autonomous QA Pipelines](modules/15-autonomous-qa-pipelines.md)
+- [ ] **Week 19** · [AI Testing & LLM Evaluation](modules/16-ai-testing-llm-evaluation.md)
+- [ ] **Week 20** · [Interview Prep](modules/17-interview-prep.md)
 
 ## AI QA mastery
 

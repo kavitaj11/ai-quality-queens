@@ -156,3 +156,55 @@ A proxy around WebDriver stores successful locator/DOM history; on NoSuchElement
 ML-based visual assertions (Eyes SDK): compares renders like a human — ignoring anti-aliasing noise while catching real layout/content regressions — instead of brittle pixel-diffs.
 
 </details>
+
+## Data pipelines
+
+<details>
+<summary>ETL vs ELT: what changes for the tester?</summary>
+
+ETL transforms before loading, so you test the transformation job and its output. ELT loads raw data first and transforms it in the warehouse with SQL, so you test each SQL layer (raw → staging → marts) and reconcile between them.
+</details>
+
+<details>
+<summary>Why can a late-arriving record vanish without an error?</summary>
+
+If the watermark filters on a business timestamp (updated_at > last high-water mark), a record that arrives late with an older timestamp is skipped: not loaded, not rejected, and the job still reports success.
+</details>
+
+<details>
+<summary>What must be true of an SCD Type 2 dimension?</summary>
+
+Exactly one current row per business key, no overlapping or gapped validity ranges, history that matches the source, and facts pointing to the version valid on the service date.
+</details>
+
+<details>
+<summary>How do you prove a pipeline re-run is idempotent?</summary>
+
+Fingerprint the tables (row counts and sums), run the same load again, fingerprint again and compare. Safe loads replace the partition or MERGE on the business key instead of appending.
+</details>
+
+## Cloud integration
+
+<details>
+<summary>Why not sleep() in a cloud integration test?</summary>
+
+A fixed sleep is either too short (flaky) or too long (slow). Poll the expected state with a deadline and a growing interval, and fail with the last value or error seen.
+</details>
+
+<details>
+<summary>What should happen to a poison message on SQS?</summary>
+
+It fails on every attempt, so after maxReceiveCount attempts it moves to the dead-letter queue, leaving no partial data. Without a DLQ it is retried until it expires.
+</details>
+
+<details>
+<summary>Why must the SQS visibility timeout exceed the Lambda timeout?</summary>
+
+If processing can outlast the visibility timeout, the message becomes visible again and a second copy is processed while the first is still running. AWS recommends at least six times the function timeout.
+</details>
+
+<details>
+<summary>What can a LocalStack IAM test prove?</summary>
+
+Only that the policies are written with least privilege (a static check). The community emulator does not enforce IAM, so a real denial must be tested in a real account.
+</details>
