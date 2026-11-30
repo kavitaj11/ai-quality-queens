@@ -2,7 +2,7 @@
 
 [![QA Automation Mastery — Choose your move. Master the game of AI quality assurance. Open the learning planner.](assets/mastery-banner.svg)](planner.md)
 
-Follow the [18-week beginner planner and AI QA mastery track](planner.md) for a weekly sequence, or choose a module below for focused practice. Each week covers one module in curriculum order. Each module links to its categorized lessons and a practice assignment. Browse all **260 topic entries**, or use the [19 review flashcards](flashcards.md) for recall practice.
+Follow the [20-week beginner planner and AI QA mastery track](planner.md) for a weekly sequence, or choose a module below for focused practice. Each week covers one module in curriculum order. Each module links to its categorized lessons and a practice assignment. Browse all **277 topic entries**, or use the [27 review flashcards](flashcards.md) for recall practice.
 
 | Schedule | Module | Description |
 |---|---|---|
@@ -20,10 +20,12 @@ Follow the [18-week beginner planner and AI QA mastery track](planner.md) for a 
 | Week 12 | [11 · Non-Functional Testing](modules/11-non-functional-testing.md) | Plan performance, accessibility, compatibility, usability and recovery checks. Define a workload and interpret response-time distributions. Include localization and security requirements in acceptance criteria. |
 | Week 13 | [12 · Microservices Testing](modules/12-microservices-testing.md) | Map service boundaries, consumer contracts and dependencies. Use service virtualization with WireMock to make downstream behavior reproducible. |
 | Week 14 | [13 · Test Automation System Design](modules/13-test-automation-system-design.md) | Compare Java, Python, TypeScript and .NET framework designs. Separate business language, test fixtures, clients and reporting. Plan how multiple stacks can exchange results. |
-| Week 15 | [14 · AI-Augmented QA](modules/14-ai-augmented-qa.md) | Explore assisted test generation, flaky-test triage, self-healing locators, Healenium and visual testing platforms. Evaluate the evidence behind a proposed repair. |
-| Week 16 | [15 · Autonomous QA Pipelines](modules/15-autonomous-qa-pipelines.md) | Trace a detect–fix–learn loop through planning, execution and review. Study agent tests, MCP tools, audit records, LangGraph orchestration and cross-repository impact analysis. |
-| Week 17 | [16 · AI Testing & LLM Evaluation](modules/16-ai-testing-llm-evaluation.md) | Build evaluation datasets and rubrics, compare deterministic checks with model judges, and evaluate retrieval separately from generation. Connect eval results to CI gates or GitHub App checks. |
-| Week 18 | [17 · Interview Prep](modules/17-interview-prep.md) | Practice coding, framework design and evidence-based QA stories. |
+| Week 15 | [13a · ETL/ELT Data-Pipeline Testing](modules/13a-etl-elt-data-pipeline-testing.md) | Compare ETL and ELT, lakes and warehouses, and medallion layers. Reconcile source to target with SQL. Test incremental loads, late data, SCD Type 2, idempotent re-runs and schema drift. Hands-on lab: [etl-elt-data-pipeline-testing](https://github.com/K11-Software-Solutions/etl-elt-data-pipeline-testing). |
+| Week 16 | [13b · Cloud Integration Testing](modules/13b-cloud-integration-testing.md) | Test managed-service flows end to end without sleeps. Cover retries, dead-letter queues, idempotency, timeouts, throttling, IAM, secrets, PHI in logs and observability, locally with LocalStack and in CI. Hands-on lab: [cloud-integration-testing-aws](https://github.com/K11-Software-Solutions/cloud-integration-testing-aws). |
+| Week 17 | [14 · AI-Augmented QA](modules/14-ai-augmented-qa.md) | Explore assisted test generation, flaky-test triage, self-healing locators, Healenium and visual testing platforms. Evaluate the evidence behind a proposed repair. |
+| Week 18 | [15 · Autonomous QA Pipelines](modules/15-autonomous-qa-pipelines.md) | Trace a detect–fix–learn loop through planning, execution and review. Study agent tests, MCP tools, audit records, LangGraph orchestration and cross-repository impact analysis. |
+| Week 19 | [16 · AI Testing & LLM Evaluation](modules/16-ai-testing-llm-evaluation.md) | Build evaluation datasets and rubrics, compare deterministic checks with model judges, and evaluate retrieval separately from generation. Connect eval results to CI gates or GitHub App checks. |
+| Week 20 | [17 · Interview Prep](modules/17-interview-prep.md) | Practice coding, framework design and evidence-based QA stories. |
 
 The lesson pages include the default displayed reference or example. For alternate language tabs and interactive quizzes, the [interactive source artboard](https://claude.ai/artifact/HM3XUAEuQ29DSb9ckCWt6s#artboard-787b4c38acdc) provides the original interactive experience.
 
