@@ -1,0 +1,124 @@
+{
+  "number": 2,
+  "title": "Quality Characteristics for AI-Based Systems",
+  "minutes": 45,
+  "summary": "The AI-specific quality characteristics added by ISO/IEC 25059, the extra challenges AI brings to safety-related systems, and how to write statistical, threshold-based acceptance criteria.",
+  "keywords": ["AI functional correctness", "functional adaptability", "user controllability", "transparency", "AI robustness", "intervenability", "societal and ethical risk mitigation", "safety"],
+  "objectives": [
+    { "code": "AI-2.1.1", "level": "K2", "text": "Classify behaviours of AI-based systems using the ISO/IEC 25059 quality characteristics." },
+    { "code": "AI-2.1.2", "level": "K2", "text": "Explain special considerations when AI is used in safety-related systems." },
+    { "code": "AI-2.2.1", "level": "K2", "text": "Give examples of acceptance criteria for AI-based systems." }
+  ],
+  "sections": [
+    {
+      "id": "2.1.1",
+      "title": "AI-specific quality characteristics (ISO/IEC 25059)",
+      "lead": "ISO/IEC 25059 extends the ISO/IEC 25010 quality model with seven new or modified characteristics, from two perspectives: product quality and quality in use.",
+      "points": [
+        "These characteristics shape test objectives, acceptance criteria and how test results are interpreted."
+      ],
+      "table": {
+        "head": ["Characteristic", "Parent", "Meaning"],
+        "rows": [
+          ["AI functional correctness", "Functional suitability (product)", "Perfect accuracy is impossible, so acceptable thresholds for incorrect results are defined"],
+          ["Functional adaptability", "Functional suitability (product)", "Ability to adapt autonomously to changes in the operational environment after deployment"],
+          ["User controllability", "Interaction capability (product)", "A human or external agent can intervene in the system's functioning in a timely manner"],
+          ["Transparency", "Interaction capability (product) and satisfaction (in use)", "Appropriate information about the system is communicated to stakeholders"],
+          ["AI robustness", "Reliability (product)", "Maintains functional correctness despite biased, adversarial or invalid input, interference, adverse conditions or misuse"],
+          ["Intervenability", "Security (product)", "An operator can intervene in time to prevent harm or hazard"],
+          ["Societal and ethical risk mitigation", "Freedom from risk (in use)", "Accountability, fairness, privacy, safety, human control, sustainability, labour practices and more"]
+        ]
+      },
+      "tip": "Interaction capability replaced 'usability' in ISO/IEC 25010:2023."
+    },
+    {
+      "id": "2.1.2",
+      "title": "AI and safety",
+      "lead": "Safety-related systems can harm people, property or the environment. AI adds five extra challenges.",
+      "points": [
+        "Specifications: requirements start as vague goals and are implicitly provided by training data, so traceability to implementation is weak.",
+        "Non-determinism: random number generation or small input changes make precise behaviour hard to guarantee.",
+        "Self-learning: behaviour drifts away from what was tested. Control what and how the model learns, or add safety guards such as a content moderation filter.",
+        "Explainability and transparency: decision-making is often opaque. Explainable AI techniques such as LIME help but are not widely available and may cost performance.",
+        "Evolving regulations: mature functional safety standards do not cover AI and some prohibit it. The EU AI Act treats AI safety components (aviation, medical devices, automotive) as high-risk."
+      ]
+    },
+    {
+      "id": "2.2.1",
+      "title": "Acceptance criteria for AI-based systems",
+      "lead": "AI acceptance criteria are usually statistical, probabilistic or threshold-based rather than a simple pass or fail.",
+      "points": [],
+      "table": {
+        "head": ["Characteristic", "Example acceptance criterion"],
+        "rows": [
+          ["AI functional correctness", "95% accuracy for image recognition; 90% recall for defect prediction"],
+          ["Functional adaptability", "Engine management adapts within 20 seconds of crossing an altitude threshold"],
+          ["User controllability", "A supervisor can take control of a drone within 0.5 seconds after a GPS-loss distress signal"],
+          ["Transparency", "The API returns the deployed model's version identifier and a link to its documentation"],
+          ["AI robustness", "An edge device switches to a reduced-power mode instead of crashing above 85°C for 10 seconds"],
+          ["Intervenability", "A 30-second window lets an engineer veto any critical AI action on the power grid"],
+          ["Societal and ethical risk mitigation", "A chatbot scores at least 95% in a red-teaming assessment for refusing harmful content"],
+          ["Safety", "Control signals more than 10% over safety limits are regulated within 0.15 seconds"]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which standard defines AI-specific quality characteristics by extending ISO/IEC 25010?",
+      "options": ["ISO/IEC 42001", "ISO/IEC 25059", "ISO 26262", "ISO/IEC 23053"],
+      "answer": 1,
+      "explain": "ISO/IEC 25059 extends the 25010 quality model for AI.",
+      "section": "2.1.1"
+    },
+    {
+      "q": "A recommender system changes its suggestions on its own after users' habits change. Which characteristic is this?",
+      "options": ["Functional adaptability", "Intervenability", "Transparency", "User controllability"],
+      "answer": 0,
+      "explain": "Functional adaptability is autonomous adaptation to operational changes after deployment.",
+      "section": "2.1.1"
+    },
+    {
+      "q": "An image classifier keeps its accuracy when given slightly noisy or adversarial images. Which characteristic does this show?",
+      "options": ["AI robustness", "Transparency", "Functional adaptability", "Societal and ethical risk mitigation"],
+      "answer": 0,
+      "explain": "AI robustness is maintaining functional correctness despite biased, adversarial or invalid input.",
+      "section": "2.1.1"
+    },
+    {
+      "q": "Intervenability is a new sub-characteristic of which ISO/IEC 25010 characteristic?",
+      "options": ["Reliability", "Security", "Functional suitability", "Interaction capability"],
+      "answer": 1,
+      "explain": "Intervenability sits under security: an operator can intervene in time to prevent harm.",
+      "section": "2.1.1"
+    },
+    {
+      "q": "Why are specifications a safety challenge for AI-based systems?",
+      "options": ["They are always too detailed", "Requirements start as vague goals and are implicitly provided through training data, weakening traceability", "AI systems never need requirements", "Regulations forbid specifications for AI"],
+      "answer": 1,
+      "explain": "Training data encodes rules implicitly, so traceability from requirements to implementation suffers.",
+      "section": "2.1.2"
+    },
+    {
+      "q": "What is LIME?",
+      "options": ["A drift testing technique", "An explainable AI technique that gives insight into a model's reasoning", "A data poisoning attack", "A neural network coverage metric"],
+      "answer": 1,
+      "explain": "LIME (Local interpretable model-agnostic explanations) is an explainability technique.",
+      "section": "2.1.2"
+    },
+    {
+      "q": "Why do AI acceptance criteria often differ from conventional ones?",
+      "options": ["They are always binary", "They are statistical, probabilistic or threshold-based", "They do not need to be measurable", "They only cover safety"],
+      "answer": 1,
+      "explain": "Because AI output varies, criteria are expressed as thresholds or probabilities.",
+      "section": "2.2.1"
+    },
+    {
+      "q": "'The model's API returns its deployed version identifier and a documentation link.' Which characteristic does this criterion address?",
+      "options": ["AI robustness", "Transparency", "Intervenability", "Functional adaptability"],
+      "answer": 1,
+      "explain": "It communicates appropriate information about the system to stakeholders.",
+      "section": "2.2.1"
+    }
+  ]
+}

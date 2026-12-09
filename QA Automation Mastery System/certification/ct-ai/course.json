@@ -1,0 +1,22 @@
+{
+  "id": "ct-ai",
+  "order": 2,
+  "code": "CT-AI",
+  "title": "AI Testing",
+  "version": "Syllabus v2.0",
+  "level": "ISTQB® Specialist",
+  "icon": "◈",
+  "summary": "Test AI-based systems themselves: AI quality characteristics, the machine learning workflow, classification metrics, neural networks, red teaming, input data testing, model testing and deployment testing.",
+  "audience": "Testers, data analysts, test managers and developers who need to test machine learning and generative AI systems.",
+  "outcomes": [
+    "Understand the current state of AI, including generative AI.",
+    "Experience implementing and testing machine learning models.",
+    "Understand how simple neural networks work and how they are tested.",
+    "Apply the AI quality characteristics defined by ISO/IEC 25059.",
+    "Calculate and interpret ML functional performance metrics.",
+    "Recognise the two ML-specific test levels: input data testing and model testing.",
+    "Contribute to an effective test strategy for a machine learning system.",
+    "Design and execute test cases for machine learning systems."
+  ],
+  "source": "Based on the ISTQB® Certified Tester AI Testing (CT-AI) syllabus v2.0 GA (17 April 2026). Syllabus © 2026 authors Klaudia Dussa-Zieger (chair), Stuart Reid, Vipul Kocher, Qin Liu, Jarosław Hryszko, Kyle Alexander Siemens and Werner Henschelchen; © 2021 v1.0 authors; copyright transferred to ISTQB®."
+}

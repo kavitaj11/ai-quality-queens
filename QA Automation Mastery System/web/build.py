@@ -60,6 +60,49 @@ def modules():
     return result
 
 
+SECTION_KEYS = {"id", "title", "lead", "points", "terms", "table", "tip", "lab", "widget"}
+WIDGETS = {"confusion-matrix"}
+
+
+def certification():
+    """Load the AI Testing Certification track from certification/<course>/."""
+    courses = []
+    for path in sorted((ROOT / "certification").glob("*/course.json")):
+        course = json.loads(path.read_text())
+        if course.get("id") != path.parent.name:
+            raise ValueError(f"{path}: id must match the directory name")
+        chapters = []
+        for chapter_path in sorted((path.parent / "chapters").glob("*.json")):
+            chapter = json.loads(chapter_path.read_text())
+            where = f"{chapter_path.relative_to(ROOT)}"
+            chapter["id"] = chapter_path.stem
+            sections = chapter.get("sections") or []
+            ids = [s.get("id") for s in sections]
+            if not chapter.get("title") or not sections or len(set(ids)) != len(ids):
+                raise ValueError(f"{where}: needs a title and sections with unique ids")
+            for section in sections:
+                if not section.get("title") or not isinstance(section.get("points"), list):
+                    raise ValueError(f"{where}: section {section.get('id')} needs a title and points")
+                if set(section) - SECTION_KEYS or section.get("widget", "confusion-matrix") not in WIDGETS:
+                    raise ValueError(f"{where}: section {section['id']} has unknown keys or widget")
+                table = section.get("table")
+                if table and any(len(row) != len(table["head"]) for row in table["rows"]):
+                    raise ValueError(f"{where}: section {section['id']} table rows must match its head")
+            for number, question in enumerate(chapter.get("quiz") or [], 1):
+                options = question.get("options") or []
+                if (len(options) < 2 or not isinstance(question.get("answer"), int)
+                        or not 0 <= question["answer"] < len(options)
+                        or question.get("section") not in ids or not question.get("explain")):
+                    raise ValueError(f"{where}: quiz question {number} is invalid")
+            chapters.append(chapter)
+        if not chapters:
+            raise ValueError(f"{path}: a course needs at least one chapter")
+        course["chapters"] = chapters
+        courses.append(course)
+    courses.sort(key=lambda c: (c.get("order", 99), c["id"]))
+    return courses
+
+
 def build():
     cards = []
     for section in re.split(r"^## ", (ROOT / "flashcards.md").read_text(), flags=re.M)[1:]:
@@ -73,9 +116,9 @@ def build():
     if [row[2] for row in weeks] != [m["id"] for m in curriculum] or not ai or not cards:
         raise ValueError("Check planner module links, AI articles and flashcards")
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    for name in ("index.html", "app.js", "style.css"):
+    for name in ("index.html", "app.js", "certification.js", "style.css"):
         shutil.copyfile(WEB / name, OUTPUT / name)
-    data = dict(modules=curriculum, weeks=weeks, ai=ai, cards=cards)
+    data = dict(modules=curriculum, weeks=weeks, ai=ai, cards=cards, certification=certification())
     (OUTPUT / "curriculum.json").write_text(json.dumps(data, ensure_ascii=False))
     (OUTPUT / ".nojekyll").touch()
 

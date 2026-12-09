@@ -1,0 +1,199 @@
+{
+  "number": 1,
+  "title": "Introduction to Artificial Intelligence",
+  "minutes": 120,
+  "summary": "How AI-based systems differ from conventional ones, the narrow to super AI spectrum, the main AI technologies including GenAI, ML hardware, development and hosting options, ML frameworks, and the regulations and standards that shape AI testing.",
+  "keywords": ["AI-based system", "artificial intelligence", "narrow AI", "general AI", "super AI", "machine learning", "ML development framework"],
+  "objectives": [
+    { "code": "AI-1.1.1", "level": "K2", "text": "Differentiate AI-based systems and conventional systems." },
+    { "code": "AI-1.1.2", "level": "K2", "text": "Distinguish narrow AI, general AI and super AI." },
+    { "code": "AI-1.1.3", "level": "K2", "text": "Explain the different types of AI technologies." },
+    { "code": "AI-1.1.4", "level": "K2", "text": "Explain generative AI." },
+    { "code": "AI-1.1.5", "level": "K2", "text": "Compare hardware choices for ML systems." },
+    { "code": "AI-1.1.6", "level": "K2", "text": "Compare options for developing and hosting AI models." },
+    { "code": "AI-1.1.7", "level": "K2", "text": "Summarise the functionality of ML development frameworks." },
+    { "code": "AI-1.1.8", "level": "K2", "text": "Explain how regulations and standards affect AI development and testing." }
+  ],
+  "sections": [
+    {
+      "id": "1.1.1",
+      "title": "AI-based versus conventional systems",
+      "lead": "Conventional systems follow rules written by people. ML-based systems learn patterns from data, so their behaviour is less predictable and harder to explain.",
+      "points": [
+        "Conventional: imperative code with explicit steps (if-then-else, loops), deterministic and transparent.",
+        "AI-based: learns from data, for example a cat classifier learns from labelled cat images instead of coded rules.",
+        "Problem-solving: AI uses probabilistic reasoning, statistical inference and pattern recognition, handling ambiguity but giving less predictable output.",
+        "Explainability: models with billions of parameters are black boxes, a concern in healthcare, finance, defence and transport.",
+        "Adaptability: AI can be self-learning and improve with new data, which demands continuous monitoring against requirements."
+      ]
+    },
+    {
+      "id": "1.1.2",
+      "title": "Narrow AI, general AI and super AI",
+      "lead": "Every AI system deployed today is narrow AI. General AI and super AI do not exist yet.",
+      "points": [
+        "Narrow (weak) AI performs specific tasks in a limited domain, such as image recognition or translation, and cannot generalise without retraining.",
+        "Frontier AI is the most advanced subset of narrow AI, including large GenAI systems with highly autonomous decisions, but still task-specific.",
+        "General (strong) AI would perform most intellectual tasks a human can, across domains, without retraining.",
+        "Super AI would continuously improve itself without human control and surpass human intelligence. The transition point is called the technological singularity."
+      ]
+    },
+    {
+      "id": "1.1.3",
+      "title": "Types of AI technologies",
+      "lead": "ML learns from data; deep learning uses deep neural networks; GenAI builds on both to create content. Other AI technologies solve specialised problems.",
+      "points": [
+        "Supervised learning uses labelled data (linear regression, decision trees) for prediction and classification.",
+        "Unsupervised learning finds patterns in unlabelled data, for example clustering.",
+        "Reinforcement learning lets agents learn optimal behaviour by trial and error.",
+        "Key ML technologies: neural networks, Bayesian models, support vector machines (SVM) and random forests.",
+        "Deep learning: CNNs for images, RNNs for sequences such as text and time series, transformers for long-range dependencies in language and vision.",
+        "Other technologies: NLP, computer vision, fuzzy logic, search algorithms and rule-based expert systems.",
+        "Agentic AI uses autonomous agents that plan, reason and act toward goals in dynamic environments."
+      ],
+      "table": {
+        "head": ["Network", "Best at"],
+        "rows": [
+          ["CNN (convolutional)", "Image recognition and object detection"],
+          ["RNN (recurrent)", "Sequential data such as text or time series"],
+          ["Transformer", "Long-range dependencies in language and images"]
+        ]
+      }
+    },
+    {
+      "id": "1.1.4",
+      "title": "Generative AI",
+      "lead": "GenAI creates new content such as text, images, video, music or data. Its main technologies are GANs, diffusion models and transformers.",
+      "points": [
+        "GANs: two neural networks compete to create realistic synthetic data.",
+        "Diffusion models: gradually add and then remove noise to produce high-quality output.",
+        "Transformers: self-attention generates coherent text and increasingly multimodal content; they underpin LLMs.",
+        "Societal concerns: deepfakes, misinformation and fraud; impact on white-collar jobs and reskilling; high energy use and carbon footprint.",
+        "Most tools are foundation models fine-tuned for specific uses, moving toward multimodal models. Regulations such as the EU AI Act guide responsible use."
+      ]
+    },
+    {
+      "id": "1.1.5",
+      "title": "Hardware for ML systems",
+      "lead": "ML benefits from large data structures, massive parallelism and low-precision arithmetic, which is why GPUs usually beat CPUs.",
+      "points": [
+        "Training and inference may use different hardware, for example trained in the cloud, run on a phone.",
+        "Low-precision arithmetic (quantization) uses fewer bits, for example 4 instead of 32, for faster, cheaper, lower-power processing.",
+        "CPUs offer few high-precision cores; GPUs have thousands of simple cores for parallel work and are the best option for small-scale ML.",
+        "AI-specific hardware such as ASICs and System-on-a-Chip devices suits edge computing, with training done in the cloud.",
+        "Neuromorphic processors use brain-inspired designs instead of the von Neumann architecture."
+      ]
+    },
+    {
+      "id": "1.1.6",
+      "title": "Developing and hosting AI models",
+      "lead": "Development and hosting are usually decided separately. Each can be local, cloud or hybrid.",
+      "points": [
+        "Third-party pretrained models or AI as a Service (AIaaS) give faster time-to-market; private systems fit specific needs but need specialist skills.",
+        "Local development gives control and privacy; large models need on-premises clusters with energy, cooling and hardware costs.",
+        "Public cloud: pay-as-you-go and easy scaling. Private cloud: more security and privacy but more upfront investment.",
+        "Local hosting on PCs or phones keeps data private and avoids cloud licences but has limited hardware.",
+        "Hybrid: prototype locally, keep sensitive data preparation on-premises, use cloud for heavy compute.",
+        "Decision factors: model size and complexity, performance, budget, security and privacy, deployment needs and regulation."
+      ]
+    },
+    {
+      "id": "1.1.7",
+      "title": "ML development frameworks",
+      "lead": "Frameworks provide a toolkit covering data handling, model building, training and optimisation, evaluation and deployment.",
+      "points": [
+        "Data handling: load, clean, format and transform data.",
+        "Model building: algorithm libraries and architecture design (layers, connections, operations).",
+        "Training and optimisation: iteratively adjust parameters; may support distributed training and fine-tuning.",
+        "Evaluation: accuracy, precision and recall for classification, or error rates for regression.",
+        "Deployment: convert models for web, mobile, edge or embedded targets.",
+        "Low-level APIs give control but need expertise; high-level APIs are simpler but less customisable.",
+        "Selection factors: application area, rapid prototyping, configurability, user expertise, deployment constraints, community support and ecosystem maturity."
+      ]
+    },
+    {
+      "id": "1.1.8",
+      "title": "Regulations and standards for AI",
+      "lead": "Regulations and standards aim to build trust: AI that is safe, fair, transparent, sustainable, accountable and ethical.",
+      "points": [
+        "Soft law: the OECD AI Principles and the UN report Governing AI for Humanity promote human-centric, ethical AI and international cooperation.",
+        "The EU AI Act is risk-based, from minimal to unacceptable risk. High-risk systems need rigorous testing, data governance and human oversight; fines are a percentage of global turnover.",
+        "Many countries outside the EU take a lighter-touch approach to encourage innovation.",
+        "Technical standards from ISO and IEEE turn policy into practice. ISO/IEC TR 29119-11 gives guidance on testing AI-based systems; the ISO/IEC 42119 series is in development.",
+        "Sector-specific rules are emerging in healthcare and finance. Regulations must be reviewed regularly as AI evolves."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What is a key difference between conventional and ML-based systems?",
+      "options": ["ML systems follow explicit if-then-else rules written by developers", "ML systems learn patterns from data rather than following predefined rules", "Conventional systems are always self-learning", "ML systems are always fully explainable"],
+      "answer": 1,
+      "explain": "ML-based systems derive behaviour from data patterns; conventional systems follow coded rules.",
+      "section": "1.1.1"
+    },
+    {
+      "q": "Which category describes all AI systems deployed today?",
+      "options": ["General AI", "Super AI", "Narrow AI", "Strong AI"],
+      "answer": 2,
+      "explain": "All deployed AI is narrow AI; frontier AI is its most advanced subset.",
+      "section": "1.1.2"
+    },
+    {
+      "q": "What is the technological singularity?",
+      "options": ["The point where narrow AI becomes frontier AI", "The point at which AI transitions from general AI to super AI", "The release of the first LLM", "When a model reaches 100% accuracy"],
+      "answer": 1,
+      "explain": "The singularity is the hypothetical transition from general AI to super AI.",
+      "section": "1.1.2"
+    },
+    {
+      "q": "Which neural network type is most associated with image recognition and object detection?",
+      "options": ["Recurrent neural network", "Convolutional neural network", "Bayesian model", "Random forest"],
+      "answer": 1,
+      "explain": "CNNs excel at images; RNNs at sequences; transformers at long-range dependencies.",
+      "section": "1.1.3"
+    },
+    {
+      "q": "Which GenAI technology creates content by gradually adding and then removing noise?",
+      "options": ["GAN", "Diffusion model", "Transformer", "Expert system"],
+      "answer": 1,
+      "explain": "Diffusion models work by noising and denoising data.",
+      "section": "1.1.4"
+    },
+    {
+      "q": "Why do GPUs typically outperform CPUs for ML?",
+      "options": ["Higher clock speeds", "Thousands of cores for massively parallel, simple operations", "Higher-precision arithmetic", "They use the von Neumann architecture"],
+      "answer": 1,
+      "explain": "ML benefits from parallel matrix operations, which GPUs handle with many cores, even though CPUs have higher clock speeds.",
+      "section": "1.1.5"
+    },
+    {
+      "q": "What is quantization in ML hardware?",
+      "options": ["Using fewer bits for computation to gain speed and save power", "Splitting data into folds", "Converting images to embeddings", "Labelling training data"],
+      "answer": 0,
+      "explain": "Low-precision arithmetic, for example 4-bit instead of 32-bit, is faster, cheaper and uses less power.",
+      "section": "1.1.5"
+    },
+    {
+      "q": "An organization keeps sensitive data preparation on-premises and uses the public cloud for heavy training. What approach is this?",
+      "options": ["Local hosting", "Private cloud only", "Hybrid approach", "AIaaS only"],
+      "answer": 2,
+      "explain": "Hybrid approaches combine local and cloud resources.",
+      "section": "1.1.6"
+    },
+    {
+      "q": "Which is NOT a typical function of an ML development framework?",
+      "options": ["Data handling", "Model building", "Evaluation", "Writing the organization's AI regulation"],
+      "answer": 3,
+      "explain": "Frameworks cover data handling, model building, training, evaluation and deployment.",
+      "section": "1.1.7"
+    },
+    {
+      "q": "Which document provides detailed guidance on testing AI-based systems?",
+      "options": ["OECD AI Principles", "ISO/IEC TR 29119-11", "GDPR", "ISO 26262-6"],
+      "answer": 1,
+      "explain": "ISO/IEC TR 29119-11 is the technical report on testing AI-based systems.",
+      "section": "1.1.8"
+    }
+  ]
+}
