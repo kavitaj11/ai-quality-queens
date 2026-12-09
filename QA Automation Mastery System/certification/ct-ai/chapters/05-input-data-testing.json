@@ -1,0 +1,183 @@
+{
+  "number": 5,
+  "title": "Input Data Testing for Machine Learning Systems",
+  "minutes": 180,
+  "summary": "Confirm that training, test and production data are good enough: map input data risks to tests, test for bias, test the data pipeline layer by layer, check representativeness, apply dataset constraints and verify labels.",
+  "keywords": ["input data testing", "testing for bias", "disparate impact analysis", "data pipeline testing", "data representativeness testing", "dataset constraint testing", "label correctness testing", "multiple annotation"],
+  "objectives": [
+    { "code": "AI-5.1.1", "level": "K2", "text": "Give examples of test approaches that mitigate input data risks." },
+    { "code": "AI-5.1.2", "level": "K2", "text": "Explain how to test for bias." },
+    { "code": "AI-5.1.3", "level": "K2", "text": "Summarise the forms of data pipeline testing." },
+    { "code": "AI-5.1.4", "level": "K2", "text": "Explain how to test for data representativeness." },
+    { "code": "AI-5.1.5", "level": "K3", "text": "Apply dataset constraint testing." },
+    { "code": "AI-5.1.6", "level": "K2", "text": "Explain label correctness testing." }
+  ],
+  "sections": [
+    {
+      "id": "5.1.1",
+      "title": "Input data risks and mitigations",
+      "lead": "Input data testing uses reviews, statistics, EDA and static and dynamic pipeline testing. Match each risk to a test approach.",
+      "points": [],
+      "table": {
+        "head": ["Risk", "Mitigation"],
+        "rows": [
+          ["Biased training data; systemic unfairness in algorithm or framework", "Testing for bias (5.1.2)"],
+          ["Data from untrustworthy sources; poorly managed data", "Data provenance testing"],
+          ["Poisoned training data", "A/B testing, data provenance testing, EDA, red teaming attacks"],
+          ["Inconsistent dataset, out-of-range data, wrong data types", "Dataset constraint testing (5.1.5)"],
+          ["Sub-optimal feature selection", "Feature testing"],
+          ["Imbalanced or skewed data, missing data, narrow use-case coverage", "Data representativeness testing (5.1.4)"],
+          ["Poor labelling guidelines, ambiguous data, inconsistent labels", "Label correctness testing (5.1.6)"],
+          ["Pipeline failures, quality defects, performance, security", "Data pipeline testing (5.1.3)"]
+        ]
+      }
+    },
+    {
+      "id": "5.1.2",
+      "title": "Testing for bias",
+      "lead": "Bias is a non-random, unfair difference in treatment based on sensitive attributes such as gender, age or race. It comes from the data or from the algorithm.",
+      "points": [
+        "Data bias: unrepresentative data, historical skews or deliberate poisoning.",
+        "Algorithmic bias: defects in the algorithm, model or framework, such as an unfair credit-score threshold.",
+        "Approaches: review the ML workflow and dataset documentation; static analysis of data preparation and model code; EDA with visualisation and clustering; dynamic testing with a known unbiased, representative dataset; label correctness testing.",
+        "Disparate impact analysis: 1) identify sensitive attributes; 2) generate counterfactuals (for example change gender on a loan application); 3) run them through the model; 4) analyse many results for a statistically significant change.",
+        "It can test combinations of attributes, but keep counterfactuals realistic or the model reacts to the oddity instead of the bias."
+      ]
+    },
+    {
+      "id": "5.1.3",
+      "title": "Data pipeline testing",
+      "lead": "Test the pipeline in layers, from design review to production monitoring.",
+      "points": [
+        "Design reviews during the design phase.",
+        "Component testing: ingestion components, transformation scripts and sensor interfaces, with code reviews, static analysis and checks of validation rules, error handling and vulnerabilities.",
+        "Component integration testing: data flows correctly across internal interfaces.",
+        "System testing: smoke, functional, non-functional (load, scalability, security), fault injection with defective data, and back-to-back comparison of operational and training pipelines.",
+        "System integration testing: interaction with data sources, storage, monitoring tools and downstream models.",
+        "Testing in production: back-to-back against previous versions, A/B testing of new iterations, and continuous monitoring.",
+        "Configuration management reviews confirm correct code, configuration and dataset versions.",
+        "Training pipelines prioritise data integrity; operational pipelines prioritise reliability, performance and maintainability."
+      ]
+    },
+    {
+      "id": "5.1.4",
+      "title": "Testing data representativeness",
+      "lead": "Check how closely training, validation and test data match the real-world data the model will meet. Do it before training, then monitor for drift.",
+      "points": [
+        "1. Define the target population: use cases, users, environments, expected distributions and edge cases, using experts, existing systems and trusted benchmarks; build a stratified reference baseline.",
+        "2. Analyse data characteristics: EDA on both the dataset and the reference, with histograms and scatter plots; examine correlations; find gaps and unusual concentrations.",
+        "3. Apply statistical tests such as Chi-squared and Kolmogorov-Smirnov to compare distributions; check class imbalance and coverage of edge cases."
+      ]
+    },
+    {
+      "id": "5.1.5",
+      "title": "Dataset constraint testing",
+      "lead": "Define rules that correct data must satisfy, like a database schema, and check the dataset against them. Automate it in the pipeline.",
+      "points": [
+        "Reports go to data scientists for training data anomalies or to operations staff for operational data problems."
+      ],
+      "table": {
+        "head": ["Kind", "Constraint", "Checks"],
+        "rows": [
+          ["Single-value", "Missing", "Missing values or attributes"],
+          ["Single-value", "Range", "Value lies in an allowed range"],
+          ["Single-value", "Type", "Value matches the specified type"],
+          ["Multi-value", "Sum", "Total meets a limit, for example F1 race points"],
+          ["Multi-value", "Count", "Number of non-null values meets a limit"],
+          ["Multi-value", "Duplicate", "Identical or near-identical values or instances (often zero allowed)"],
+          ["Multi-value", "Useful", "Attribute has some repeated values; all-unique fields like IDs teach nothing"],
+          ["Multi-value", "Outlier", "Statistical outliers"],
+          ["Comparison", "Greater than", "One attribute exceeds another, such as total lines of code over defective lines"],
+          ["Comparison", "Correlate", "Values of two attributes correlate, such as high marks and grade A"]
+        ]
+      }
+    },
+    {
+      "id": "5.1.6",
+      "title": "Label correctness testing",
+      "lead": "Wrong or inconsistent labels undermine supervised learning. Combine several approaches over time.",
+      "points": [
+        "Expert review of a labelled sample.",
+        "Multiple annotation: independent annotators compared like back-to-back testing; measure inter-annotator agreement (IAA) with Cohen's Kappa or percentage agreement. Low IAA suggests poor guidelines, ambiguous data or poor annotation.",
+        "Risk-based prioritisation of ambiguous, near-boundary or high-impact samples for review.",
+        "Data distribution analysis against comparable datasets.",
+        "Automated rule-based tests, such as bounding boxes that must not overlap or leave the image.",
+        "Model loss analysis: very high training loss on a point hints at a wrong label.",
+        "Model confidence analysis: low-confidence predictions may be mislabelled, ambiguous or out of distribution."
+      ],
+      "lab": "5.1.7 Hands-on: test a tabular dataset for missing data, duplicates and outliers."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which test approach mitigates the risk of training data acquired from untrustworthy sources?",
+      "options": ["Label correctness testing", "Data provenance testing", "Drift testing", "Canary testing"],
+      "answer": 1,
+      "explain": "Data provenance testing checks where data comes from and how it is managed.",
+      "section": "5.1.1"
+    },
+    {
+      "q": "An unfair decision threshold built into a loan approval algorithm is an example of:",
+      "options": ["Data bias", "Algorithmic bias", "Label noise", "Concept drift"],
+      "answer": 1,
+      "explain": "Defects in the algorithm, model or framework that introduce unfairness are algorithmic bias.",
+      "section": "5.1.2"
+    },
+    {
+      "q": "In disparate impact analysis, what is a counterfactual?",
+      "options": ["A mislabelled data point", "An example where only a sensitive attribute is changed, such as gender on a loan application", "A test with no expected result", "A model with lower accuracy"],
+      "answer": 1,
+      "explain": "Counterfactuals change a sensitive attribute to see whether the outcome changes.",
+      "section": "5.1.2"
+    },
+    {
+      "q": "Simulating corrupted input data to see whether the pipeline keeps data integrity is:",
+      "options": ["Fault injection testing", "Shadow testing", "Metamorphic testing", "Configuration review"],
+      "answer": 0,
+      "explain": "Fault injection at system level measures pipeline robustness against defective data.",
+      "section": "5.1.3"
+    },
+    {
+      "q": "Which statistical test does the syllabus name for comparing data distributions in representativeness testing?",
+      "options": ["Cohen's Kappa", "Kolmogorov-Smirnov", "Mann-Whitney U only", "F1-score"],
+      "answer": 1,
+      "explain": "Chi-squared and Kolmogorov-Smirnov compare distributions.",
+      "section": "5.1.4"
+    },
+    {
+      "q": "When should data representativeness testing first be performed?",
+      "options": ["After deployment only", "Before model training", "During rollback testing", "Never; it is optional"],
+      "answer": 1,
+      "explain": "Test before training to avoid building on unrepresentative data, then monitor after deployment.",
+      "section": "5.1.4"
+    },
+    {
+      "q": "A rule says the 'age' attribute must be between 0 and 120. Which dataset constraint is this?",
+      "options": ["Type", "Range", "Sum", "Correlate"],
+      "answer": 1,
+      "explain": "A range constraint checks a single value lies within limits.",
+      "section": "5.1.5"
+    },
+    {
+      "q": "A 'customer_id' column has a unique value in every row. Which constraint would flag it as giving the model nothing to learn?",
+      "options": ["Duplicate", "Useful", "Outlier", "Count"],
+      "answer": 1,
+      "explain": "The useful constraint checks for some repeated values; all-unique fields provide no learnable pattern.",
+      "section": "5.1.5"
+    },
+    {
+      "q": "Three annotators label the same images and have low inter-annotator agreement. What might this indicate?",
+      "options": ["The model is overfitting", "Poor labelling guidelines, ambiguous data or poor annotation", "Data drift", "Good label quality"],
+      "answer": 1,
+      "explain": "Low IAA, measured for example with Cohen's Kappa, signals labelling problems.",
+      "section": "5.1.6"
+    },
+    {
+      "q": "During training, a few data points keep a very high loss. What does model loss analysis suggest?",
+      "options": ["They may be mislabelled", "They are perfect examples", "The learning rate is too low", "They should be duplicated"],
+      "answer": 0,
+      "explain": "High loss means the model struggles to learn the assigned label, pointing to a possible labelling defect.",
+      "section": "5.1.6"
+    }
+  ]
+}

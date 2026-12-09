@@ -1,0 +1,96 @@
+{
+  "number": 7,
+  "title": "Machine Learning Development Testing",
+  "minutes": 30,
+  "summary": "Risks from ML tools, configuration choices and deployment mechanisms rather than the model itself, and the deployment tests that confirm an ML system works in its target environment.",
+  "keywords": ["ML development testing", "framework suitability review", "smoke testing", "installability testing", "rollback testing", "canary testing", "shadow testing", "model conversion testing", "cross-device testing", "API testing"],
+  "objectives": [
+    { "code": "AI-7.1.1", "level": "K2", "text": "Give examples of test approaches that mitigate ML development risks." },
+    { "code": "AI-7.1.2", "level": "K2", "text": "Explain the forms of ML system deployment testing." }
+  ],
+  "sections": [
+    {
+      "id": "7.1.1",
+      "title": "ML development risks and mitigations",
+      "lead": "Frameworks, libraries, hyperparameters, data allocation and deployment steps can all introduce defects. Match each risk to a test.",
+      "points": [],
+      "table": {
+        "head": ["Risk", "Mitigation"],
+        "rows": [
+          ["Incorrect use of library or framework APIs (for example TensorFlow, PyTorch)", "API testing"],
+          ["Sub-optimal framework selection", "Framework suitability review"],
+          ["Defective framework installation or build", "Smoke testing"],
+          ["Defective evaluation implemented by the framework", "Review evaluation code; cross-check results against manual benchmarks"],
+          ["Slow framework", "Performance testing"],
+          ["Poor framework usability or documentation", "Usability testing; framework documentation review"],
+          ["Defect in a library or algorithm implementation", "ML functional performance testing; back-to-back testing"],
+          ["Framework security vulnerabilities", "Security testing"],
+          ["Sub-optimal algorithm or hyperparameters", "Algorithm suitability review; ML functional performance testing; A/B testing"],
+          ["Defective allocation to training, validation and test sets", "Data allocation review"],
+          ["Poor evaluation approach or misread stochastic results", "ML functional performance testing"],
+          ["Deployment defect or incompatible operational environment", "Smoke testing; ML functional performance testing; A/B testing; deployment testing"],
+          ["Deployed model no better than the current one", "Shadow testing"]
+        ]
+      }
+    },
+    {
+      "id": "7.1.2",
+      "title": "ML system deployment testing",
+      "lead": "Seven deployment tests confirm the system works reliably on cloud, edge or mobile targets.",
+      "points": [
+        "Installability testing: install, configure and uninstall across environments, including dependencies such as GPU drivers.",
+        "Rollback testing: revert to a previous stable state after a failed deployment, for the model or the whole system. Perform it before deployment.",
+        "Canary testing: release to a small share of traffic (for example 5% of users) and watch latency, accuracy and errors before full rollout.",
+        "Shadow testing: run the new model in parallel with production on the same live requests without affecting responses.",
+        "Model conversion testing: accuracy, behaviour and efficiency are kept after converting from training format to deployment format.",
+        "Cross-device testing: correct behaviour across phones, edge devices and cloud servers.",
+        "API testing: well-defined, standards-compliant interfaces, correct inputs, outputs and error messages, and integration with data feeds and clients."
+      ],
+      "tip": "Canary: some real users get the new model. Shadow: no users see the new model's answers."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "A team suspects the framework's built-in accuracy calculation is wrong. Which mitigation fits?",
+      "options": ["Canary testing", "Review the evaluation code and cross-check results against manual benchmarks", "Rollback testing", "Red teaming"],
+      "answer": 1,
+      "explain": "Defective framework evaluation is mitigated by code review and cross-checking.",
+      "section": "7.1.1"
+    },
+    {
+      "q": "Which risk does a data allocation review address?",
+      "options": ["Slow inference", "Defective allocation of data to training, validation and test sets", "Biased labels", "GPU driver incompatibility"],
+      "answer": 1,
+      "explain": "Data allocation review checks the dataset split.",
+      "section": "7.1.1"
+    },
+    {
+      "q": "A new model receives the same live requests as production, but its answers are never returned to users. What is this?",
+      "options": ["Canary testing", "Shadow testing", "A/B testing", "Installability testing"],
+      "answer": 1,
+      "explain": "Shadow testing runs in parallel without affecting live responses.",
+      "section": "7.1.2"
+    },
+    {
+      "q": "An updated model is released to 5% of users while latency and error rates are monitored. What is this?",
+      "options": ["Shadow testing", "Canary testing", "Rollback testing", "Cross-device testing"],
+      "answer": 1,
+      "explain": "Canary testing exposes a small subset of production traffic first.",
+      "section": "7.1.2"
+    },
+    {
+      "q": "When must rollback testing be performed?",
+      "options": ["After a failed deployment", "Before deployment, to confirm rollback readiness", "Only for edge devices", "Never in production systems"],
+      "answer": 1,
+      "explain": "The syllabus notes rollback testing must be done before deployment.",
+      "section": "7.1.2"
+    },
+    {
+      "q": "A model converted for a mobile runtime loses 6% accuracy. Which test should have caught this?",
+      "options": ["Model conversion testing", "API testing", "Installability testing", "Framework suitability review"],
+      "answer": 0,
+      "explain": "Model conversion testing verifies accuracy, behaviour and efficiency after format conversion.",
+      "section": "7.1.2"
+    }
+  ]
+}

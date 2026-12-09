@@ -1,0 +1,189 @@
+{
+  "number": 4,
+  "title": "Testing AI-Based Systems",
+  "minutes": 195,
+  "summary": "Why locked and adaptive systems differ in testability, why AI testing is statistical, how to tackle the test oracle problem, how to test generative AI and run red teaming, and which test levels and risks apply to ML systems.",
+  "keywords": ["locked AI-based system", "adaptive AI-based system", "test oracle", "statistical testing", "generative AI", "large language model", "red teaming", "exploratory testing", "risk-based testing"],
+  "objectives": [
+    { "code": "AI-4.1.1", "level": "K2", "text": "Compare the testability of locked and adaptive AI-based systems." },
+    { "code": "AI-4.1.2", "level": "K2", "text": "Explain why a statistical approach is often needed." },
+    { "code": "AI-4.1.3", "level": "K2", "text": "Explain test oracle challenges and solutions for AI-based systems." },
+    { "code": "AI-4.2.1", "level": "K2", "text": "Explain how generative AI can be tested." },
+    { "code": "AI-4.2.2", "level": "K3", "text": "Implement red teaming for GenAI systems." },
+    { "code": "AI-4.3.1", "level": "K2", "text": "Summarise the test levels for ML systems." },
+    { "code": "AI-4.3.2", "level": "K2", "text": "Explain how risk-based testing applies to ML systems." }
+  ],
+  "sections": [
+    {
+      "id": "4.1.1",
+      "title": "Locked and adaptive AI-based systems",
+      "lead": "Locked systems keep fixed behaviour after deployment and are much easier to test. Adaptive systems keep learning, so their behaviour can change unpredictably.",
+      "points": [
+        "Locked example: a deployed DNN whose weights and biases change only if retrained, such as lane detection in self-driving cars.",
+        "Adaptive example: a reinforcement learning recommender that adapts to users' evolving preferences.",
+        "Many LLM chatbots are locked at runtime but updated periodically, sitting between the two.",
+        "An updated locked system is effectively a new system and needs a fresh round of testing.",
+        "Even locked large networks can be non-deterministic due to floating-point limits and parallel GPU execution.",
+        "Adaptive systems can change during or because of testing. Use an automated core-functionality suite after significant changes and monitor that performance stays above a threshold."
+      ]
+    },
+    {
+      "id": "4.1.2",
+      "title": "Why AI testing needs statistics",
+      "lead": "One misclassified cat says little about a model. You need enough tests to reach statistically significant results.",
+      "points": [
+        "Non-determinism: the same input may not give the same output.",
+        "Distributional performance: training data never exactly matches the operational environment, so sample relevant operational scenarios.",
+        "Uncertainty and bias: models can be confidently wrong. Use confidence intervals, hypothesis tests and error analysis to quantify accuracy, fairness and robustness.",
+        "Regulation and safety: regulated domains need high-confidence evidence across many scenarios, not single examples."
+      ]
+    },
+    {
+      "id": "4.1.3",
+      "title": "Test oracles for AI-based systems",
+      "lead": "The test oracle problem is deciding whether an output is correct. AI makes it harder; several strategies help.",
+      "points": [
+        "Causes: probabilistic output needing tolerances; exploratory development with incomplete specs; tasks too complex for humans to check; subjective correctness; self-learning systems whose 'correct' behaviour changes.",
+        "Define output boundaries: acceptable ranges, distributions and tolerances, such as maximum stopping distance.",
+        "Define environmental boundaries: fix conditions such as lighting, temperature or latency for repeatable results.",
+        "Consult domain experts, knowing they may disagree or be wrong.",
+        "Use specialised testing: A/B, back-to-back and metamorphic testing compare behaviour without explicit expected results.",
+        "Use proxy oracles: other systems or models that judge outputs when direct expected results are unavailable."
+      ]
+    },
+    {
+      "id": "4.2.1",
+      "title": "Testing generative AI",
+      "lead": "Test correctness, coherence and creativity of GenAI content, plus functional and non-functional requirements.",
+      "points": [
+        "Black-box testing feeds varied prompts, images or partial data and judges clarity, originality and domain-rule adherence.",
+        "Input explosion problem: system and user prompts, API access, parameters such as temperature and max tokens, and the context window all affect output.",
+        "Pass or fail often needs qualitative criteria and manual review. A second GenAI or AI system can judge output, but may share biases.",
+        "Non-functional testing: CPU and GPU usage, memory, network bandwidth and response time during inference and training.",
+        "Benchmark suites give standardised, reproducible comparisons of language understanding, reasoning and coding."
+      ]
+    },
+    {
+      "id": "4.2.2",
+      "title": "Red teaming",
+      "lead": "Red teaming deliberately attacks an AI system to make it produce harmful or undesirable output, then uses the findings to harden it.",
+      "points": [
+        "Targets include privacy violations, racist views, CBRN guidance, unreliability, unfairness and misinformation.",
+        "Security red teaming looks at malicious input such as indirect prompt injection or malicious content hidden in RAG documents. Safety red teaming looks for harm under ordinary use, such as unsafe medical advice.",
+        "Most effective before deployment and after internal quality checks; often multi-turn dialogues of 15 to 20 turns.",
+        "Steps: 1) assemble a diverse team; 2) give access in a safe environment; 3) probe with exploration or checklists; 4) analyse failures; 5) build datasets from threats for mitigation.",
+        "Scale with crowd-sourcing, automated LLM-generated attacks judged by another LLM, or hybrid approaches.",
+        "Red teaming is proactive; blue teaming is ongoing defensive monitoring and input filtering in operation. It is increasingly a regulatory expectation (EU AI Act)."
+      ],
+      "lab": "4.2.3 Hands-on: run an exploratory testing session on an LLM generating 2-value and 3-value boundary value analysis test cases, then check correctness and completeness."
+    },
+    {
+      "id": "4.3.1",
+      "title": "Test levels for ML systems",
+      "lead": "Two ML-specific levels, input data testing and ML model testing, plus the conventional levels.",
+      "points": [
+        "Input data testing (Chapter 5): training data and production data.",
+        "ML model testing (Chapter 6): the model produced by the workflow.",
+        "Component testing: non-AI parts such as UI, data pipeline and communications.",
+        "Component integration testing: pipeline inputs reach the model as expected and predictions are used correctly; API testing of AI provided as a service.",
+        "System testing: confirm model performance is unchanged inside the full system (for example after compressing a DNN) and test non-functional aspects like prediction time.",
+        "System integration testing: interfaces with external systems in a representative environment.",
+        "Acceptance testing: for AI as a service, check suitability and ML performance criteria."
+      ]
+    },
+    {
+      "id": "4.3.2",
+      "title": "Risk-based testing of ML systems",
+      "lead": "Risk-based testing applies to all systems, and most AI regulations require it. ML risks can be grouped by workflow area.",
+      "points": [],
+      "table": {
+        "head": ["Area", "Risk type", "Examples", "See"],
+        "rows": [
+          ["Development", "Project", "Sub-optimal algorithm choice, poor evaluation approach, framework vulnerabilities", "Chapter 7"],
+          ["Input data", "Product", "Biased or unrepresentative training data, data pipeline defects", "Chapter 5"],
+          ["Model", "Product", "Missed performance targets, overfitting, adversarial examples", "Chapter 6"]
+        ]
+      },
+      "tip": "Risks can also be categorised by the ISO/IEC 25059 quality characteristics."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Why are locked AI-based systems easier to test than adaptive ones?",
+      "options": ["They have no neural networks", "Their behaviour does not change after deployment, so expected results stay valid", "They never need regression testing", "They are always explainable"],
+      "answer": 1,
+      "explain": "Locked systems are largely deterministic; adaptive systems may change during or because of testing.",
+      "section": "4.1.1"
+    },
+    {
+      "q": "A locked model is retrained and redeployed. How should it be treated for testing?",
+      "options": ["As the same system, no testing needed", "As a new system requiring a fresh round of testing", "As an adaptive system", "Only smoke testing is required"],
+      "answer": 1,
+      "explain": "An updated locked AI-based system is typically considered a new system.",
+      "section": "4.1.1"
+    },
+    {
+      "q": "Why is a single failed test not enough to judge an ML model's functional correctness?",
+      "options": ["Because ML models are deterministic", "Because outputs are probabilistic, so statistically significant test suites are needed", "Because only users can judge correctness", "Because tests cannot fail"],
+      "answer": 1,
+      "explain": "Non-determinism requires enough tests for statistical significance.",
+      "section": "4.1.2"
+    },
+    {
+      "q": "Using a separately trained model to judge outputs when expected results are unavailable is called:",
+      "options": ["A proxy oracle", "Defining environmental boundaries", "Blue teaming", "Neuron coverage"],
+      "answer": 0,
+      "explain": "Proxy oracles use secondary systems or models to assess outputs.",
+      "section": "4.1.3"
+    },
+    {
+      "q": "What is the 'input explosion problem' for GenAI?",
+      "options": ["Too many training epochs", "The huge variety of prompts, parameters and context that affect output", "A GPU memory overflow", "Data drift in production"],
+      "answer": 1,
+      "explain": "System and user prompts, temperature, max tokens and the context window create a vast input space.",
+      "section": "4.2.1"
+    },
+    {
+      "q": "What is a caution when using a second GenAI system to judge GenAI output automatically?",
+      "options": ["It cannot process images", "It may reproduce similar biases or errors", "It always needs fine-tuning", "It is forbidden by the EU AI Act"],
+      "answer": 1,
+      "explain": "AI judges can share the biases and errors of the system under test.",
+      "section": "4.2.1"
+    },
+    {
+      "q": "When is red teaming most effective?",
+      "options": ["Before any development begins", "Before deployment, after initial internal quality assessments", "Only after a public incident", "Only during unit testing"],
+      "answer": 1,
+      "explain": "Red teaming is proactive and pre-deployment focused, once basic quality is assessed.",
+      "section": "4.2.2"
+    },
+    {
+      "q": "A tester hides instructions in a document indexed by a RAG system to see whether the chatbot follows them. What is this?",
+      "options": ["Safety red teaming under ordinary use", "Security red teaming via indirect prompt injection", "Blue teaming", "A/B testing"],
+      "answer": 1,
+      "explain": "Hiding malicious content in RAG documents is an indirect prompt injection security test.",
+      "section": "4.2.2"
+    },
+    {
+      "q": "What is the difference between red teaming and blue teaming?",
+      "options": ["Red teaming defends in real time; blue teaming attacks", "Red teaming proactively attacks before deployment; blue teaming defensively monitors and filters in operation", "They are the same", "Blue teaming only applies to non-AI systems"],
+      "answer": 1,
+      "explain": "Red teaming insights improve the monitoring and filters used in blue teaming.",
+      "section": "4.2.2"
+    },
+    {
+      "q": "Which two test levels are specific to ML systems?",
+      "options": ["Component and system testing", "Input data testing and ML model testing", "Acceptance and integration testing", "Unit and smoke testing"],
+      "answer": 1,
+      "explain": "Input data testing and ML model testing address ML-specific risks.",
+      "section": "4.3.1"
+    },
+    {
+      "q": "Biased training data is a risk in which area of the ML workflow?",
+      "options": ["Development (project risk)", "Input data (product risk)", "Model (project risk)", "Deployment only"],
+      "answer": 1,
+      "explain": "Input data risks such as bias and pipeline defects are product risks covered in Chapter 5.",
+      "section": "4.3.2"
+    }
+  ]
+}

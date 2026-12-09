@@ -1,0 +1,262 @@
+{
+  "number": 2,
+  "title": "Prompt Engineering for Effective Software Testing",
+  "minutes": 365,
+  "summary": "The largest chapter: the six-part prompt structure, prompt chaining, few-shot and meta prompting, system versus user prompts, applying them across test analysis, design, regression and monitoring, then measuring and refining the results.",
+  "keywords": ["prompt", "prompt engineering", "prompt chaining", "zero-shot", "one-shot", "few-shot prompting", "meta prompting", "system prompt", "user prompt", "acceptance criteria", "test condition", "test data"],
+  "objectives": [
+    { "code": "GenAI-2.1.1", "level": "K2", "text": "Give examples of the structure of prompts for software testing." },
+    { "code": "GenAI-2.1.2", "level": "K2", "text": "Differentiate core prompting techniques for testing." },
+    { "code": "GenAI-2.1.3", "level": "K2", "text": "Distinguish system prompts and user prompts." },
+    { "code": "GenAI-2.2.1", "level": "K3", "text": "Apply generative AI to test analysis tasks." },
+    { "code": "GenAI-2.2.2", "level": "K3", "text": "Apply generative AI to test design and implementation tasks." },
+    { "code": "GenAI-2.2.3", "level": "K3", "text": "Apply generative AI to automated regression testing." },
+    { "code": "GenAI-2.2.4", "level": "K3", "text": "Apply generative AI to test monitoring and control." },
+    { "code": "GenAI-2.2.5", "level": "K3", "text": "Select and apply prompting techniques for a given context." },
+    { "code": "GenAI-2.3.1", "level": "K2", "text": "Understand metrics for evaluating GenAI results on test tasks." },
+    { "code": "GenAI-2.3.2", "level": "K2", "text": "Give examples of techniques for evaluating and refining prompts." }
+  ],
+  "sections": [
+    {
+      "id": "2.1.1",
+      "title": "The six components of a structured prompt",
+      "lead": "A structured test prompt has six parts: Role, Context, Instruction, Input data, Constraints and Output format.",
+      "points": [
+        "Role: the persona the model adopts, such as tester, test manager or automation engineer.",
+        "Context: background on the test object and the functionality under test.",
+        "Instruction: a clear, imperative, concise description of the task.",
+        "Input data: user stories, acceptance criteria, screenshots, code, existing tests or output examples.",
+        "Constraints: restrictions on how the instruction is applied to the input data.",
+        "Output format: the structure or characteristics expected in the response, such as a table or Gherkin."
+      ],
+      "tip": "Mnemonic: Really Careful Instructions Improve Concrete Outputs (Role, Context, Instruction, Input data, Constraints, Output format).",
+      "lab": "HO-2.1.1: Examine several structured prompts for test tasks and identify each of the six components."
+    },
+    {
+      "id": "2.1.2",
+      "title": "Core prompting techniques",
+      "lead": "Three techniques are combined with the six-part structure: prompt chaining, few-shot prompting and meta prompting.",
+      "points": [
+        "Prompt chaining splits a task into a series of prompts. Each intermediate result is checked and refined before the next step, improving accuracy on complex tasks.",
+        "Zero-shot gives no example, one-shot gives one, and few-shot gives several examples to show the expected input-to-output pattern and keep results consistent.",
+        "Meta prompting asks the LLM to generate or improve a prompt, which the tester then evaluates and refines. It reduces manual effort and works like pairing with the AI.",
+        "The techniques can be combined to improve results (see 2.2.5)."
+      ],
+      "terms": [
+        { "term": "Zero-shot", "def": "No examples; relies on the model's existing knowledge." },
+        { "term": "One-shot", "def": "One example of input and expected result." },
+        { "term": "Few-shot", "def": "Several examples to consolidate the desired behaviour." }
+      ],
+      "lab": "HO-2.1.2a/b: Watch demonstrations of each technique, then identify which technique is used in given prompt examples."
+    },
+    {
+      "id": "2.1.3",
+      "title": "System prompt versus user prompt",
+      "lead": "The system prompt sets the rules for the whole conversation; the user prompt is the specific request that changes each turn.",
+      "points": [
+        "The system prompt is usually defined by a developer or tester and is not visible or editable by the chatbot user in most interfaces.",
+        "It defines behaviour, personality and operational parameters (tone, conciseness, domain rules, behaviour to avoid) and can contain role, context and constraints.",
+        "It stays constant through the session, for example: act as a professional software testing assistant using ISTQB-aligned practices and avoid speculation.",
+        "The user prompt is the visible question or task, for example: list the differences between black-box and white-box testing.",
+        "The model answers by considering both together. User prompts should be focused, with explicit instructions, relevant context and output format."
+      ]
+    },
+    {
+      "id": "2.2.1",
+      "title": "Test analysis with GenAI",
+      "lead": "From requirements, user stories, specifications and wireframes, GenAI can produce prioritised test conditions such as acceptance criteria.",
+      "points": [
+        "Identify potential defects in the test basis: inconsistencies, ambiguities and missing information.",
+        "Generate test conditions by breaking requirements into measurable, testable statements.",
+        "Prioritise test conditions by risk likelihood and impact, considering regulation, user-facing features and defect history.",
+        "Support coverage analysis by mapping requirements to test conditions and finding gaps.",
+        "Suggest test techniques such as boundary value analysis or equivalence partitioning.",
+        "The quality and relevance of the input directly determine the accuracy of the output."
+      ],
+      "lab": "HO-2.2.1a: Use a multimodal structured prompt with a user story and GUI wireframe to generate acceptance criteria. HO-2.2.1b: Use prompt chaining with human checks to refine acceptance criteria for ambiguity, then testability, then completeness."
+    },
+    {
+      "id": "2.2.2",
+      "title": "Test design and test implementation with GenAI",
+      "lead": "GenAI helps create and evaluate testware: test cases, test data, scripts and execution schedules.",
+      "points": [
+        "Test case generation: draft preconditions, inputs, expected results and coverage criteria from functional and non-functional requirements.",
+        "Test data synthesis: create privacy-preserving synthetic data that resembles production, including extreme situations.",
+        "Automated test script generation: turn structured test cases into code for different automation frameworks and keep them updated.",
+        "Test execution scheduling and prioritisation: order tests by priority, risk, dependencies, resources and objectives."
+      ],
+      "lab": "HO-2.2.2a: Generate functional test cases with chaining, a coverage table and a meta prompt for end-to-end procedures. HO-2.2.2b: Use few-shot examples to produce Gherkin scenarios. HO-2.2.2c: Use prompt chaining to prioritise a test suite by risk and dependencies, verifying the reasoning manually."
+    },
+    {
+      "id": "2.2.3",
+      "title": "Automated regression testing with GenAI",
+      "lead": "Regression suites grow with every release, especially in CI/CD. GenAI helps create, maintain and focus them.",
+      "points": [
+        "Keyword-driven automation: map predefined keywords to test cases and generate scripts.",
+        "Impact analysis: analyse code changes to target high-risk areas.",
+        "Self-healing tests: adjust scripts to minor UI or API changes such as dynamic locators or changed request formats.",
+        "Automated reporting: produce timely reports, dashboards and predictive insights.",
+        "Defect reporting and root cause analysis: compile reports with logs, screenshots and environment data.",
+        "GenAI makes mistakes, so check generated output in proportion to the risk."
+      ],
+      "lab": "HO-2.2.3a: Use few-shot prompts to create and debug keyword-driven scripts. HO-2.2.3b: Analyse a regression test report with chained structured prompts: compare to spec, cluster defects, maintain known anomalies, cross-check."
+    },
+    {
+      "id": "2.2.4",
+      "title": "Test monitoring and test control with GenAI",
+      "lead": "Monitoring needs large amounts of often unstructured data. GenAI can analyse and synthesise it into decisions.",
+      "points": [
+        "Monitoring and metrics analysis: track trends, predict risks and flag deviations from plan.",
+        "Test control: suggest reprioritising tests, adjusting schedules and reallocating resources.",
+        "Test completion insights: draft completion reports with successes and lessons learned.",
+        "Visualisation: build dashboards and natural-language summaries for every stakeholder."
+      ],
+      "lab": "HO-2.2.4: Observe an LLM turn exported test data into progress, defect-trend and coverage metrics with a plain-language summary."
+    },
+    {
+      "id": "2.2.5",
+      "title": "Choosing a prompting technique",
+      "lead": "Match the technique to the task. Many tasks benefit from combining all three.",
+      "points": [
+        "Combination example: meta prompt to draft the prompt, adapt its examples (few-shot), then split the task into verifiable steps (chaining)."
+      ],
+      "table": {
+        "head": ["Technique", "Use when", "Typical applications"],
+        "rows": [
+          ["Prompt chaining", "Complex tasks needing precision and human verification at each step", "Test analysis, test design, test automation"],
+          ["Few-shot prompting", "Repetitive tasks or a specific, constrained output format", "Gherkin scenarios, keyword-driven scripts, formatted reports"],
+          ["Meta prompting", "Flexible, dynamic or new tasks where you need help crafting the prompt", "Test report analysis, anomaly detection"]
+        ]
+      },
+      "lab": "HO-2.2.5: For several test tasks, decide whether each needs precision or repetitive structure and choose the technique."
+    },
+    {
+      "id": "2.3.1",
+      "title": "Metrics for evaluating GenAI results",
+      "lead": "Judge GenAI output with general and task-specific metrics, measured on statistically relevant data because output varies.",
+      "points": [
+        "Evaluate by manual review or automatically, for example against a predefined reference."
+      ],
+      "table": {
+        "head": ["Metric", "Measures", "Example"],
+        "rows": [
+          ["Accuracy", "Overall correctness against expert tests or requirements", "Generated tests cover all specified requirements"],
+          ["Precision", "Correctness for a specific objective", "Generated tests correctly identify anomalies"],
+          ["Recall", "Ability to find all relevant instances", "Tests cover valid and invalid partitions"],
+          ["Relevance and contextual fit", "Applicability to the context", "Consistent with the test basis and domain"],
+          ["Diversity", "Range of inputs and scenarios, without repetition", "Varied user behaviours and edge cases"],
+          ["Execution success rate", "Share of artefacts that run as-is", "Scripts run without syntax or format errors"],
+          ["Time efficiency", "Time saved versus manual work", "AI generation time versus human authoring time"]
+        ]
+      },
+      "lab": "HO-2.3.1: Observe task-specific metrics applied to LLM results for a test task."
+    },
+    {
+      "id": "2.3.2",
+      "title": "Evaluating and refining prompts",
+      "lead": "Treat prompts like testware: measure, change, compare and share them.",
+      "points": [
+        "Iterative prompt modification: start from a base prompt and add context or adjust wording based on results.",
+        "A/B testing of prompts: compare versions against predefined metrics.",
+        "Output analysis: study errors and inconsistencies against the test basis to prevent them next time.",
+        "Integrate user feedback from testers on usefulness and level of detail.",
+        "Adjust length and specificity: more context sometimes helps; shorter prompts sometimes generalise better.",
+        "Share prompt libraries across the team to standardise quality and build a learning culture."
+      ],
+      "lab": "HO-2.3.2: Iteratively refine a prompt with A/B testing and human verification, scoring each iteration."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which prompt component tells the LLM to act as an experienced test automation engineer?",
+      "options": ["Context", "Role", "Constraints", "Output format"],
+      "answer": 1,
+      "explain": "The role defines the persona and perspective the model adopts.",
+      "section": "2.1.1"
+    },
+    {
+      "q": "A prompt says 'Only use the fields defined in the attached schema; do not invent new fields.' Which component is this?",
+      "options": ["Instruction", "Input data", "Constraints", "Context"],
+      "answer": 2,
+      "explain": "Constraints restrict how the instruction is applied to the input data.",
+      "section": "2.1.1"
+    },
+    {
+      "q": "A tester includes three user stories with their matching Gherkin scenarios, then asks for scenarios for a fourth story. Which technique is this?",
+      "options": ["Zero-shot prompting", "Meta prompting", "Few-shot prompting", "Prompt chaining"],
+      "answer": 2,
+      "explain": "Providing more than one input-output example is few-shot prompting.",
+      "section": "2.1.2"
+    },
+    {
+      "q": "Which technique asks the LLM to help write or improve the prompt itself?",
+      "options": ["Meta prompting", "One-shot prompting", "Prompt chaining", "System prompting"],
+      "answer": 0,
+      "explain": "Meta prompting uses the model's knowledge of good prompts to co-create them with the tester.",
+      "section": "2.1.2"
+    },
+    {
+      "q": "What is true of a system prompt?",
+      "options": ["It changes with every user message", "It is always visible to the chatbot user", "It stays constant for the session and sets the LLM's behaviour and rules", "It must contain the input data"],
+      "answer": 2,
+      "explain": "The system prompt is set once, usually hidden from users, and frames every response.",
+      "section": "2.1.3"
+    },
+    {
+      "q": "Which is a test analysis task GenAI can support?",
+      "options": ["Generating keyword-driven scripts", "Identifying ambiguities and missing information in the test basis", "Self-healing GUI locators", "Producing a test completion report"],
+      "answer": 1,
+      "explain": "Finding defects in the test basis is part of test analysis; the others belong to implementation, regression or completion.",
+      "section": "2.2.1"
+    },
+    {
+      "q": "Why is synthetic test data generated by GenAI valuable?",
+      "options": ["It removes the need for expected results", "It resembles production data without exposing sensitive information", "It is always free of bias", "It guarantees full coverage"],
+      "answer": 1,
+      "explain": "Synthetic data can be realistic and cover extreme cases while preserving privacy.",
+      "section": "2.2.2"
+    },
+    {
+      "q": "A UI button's locator changes and the GenAI-assisted suite updates the script automatically. What is this called?",
+      "options": ["Impact analysis", "Self-healing test", "Meta prompting", "Test control"],
+      "answer": 1,
+      "explain": "Self-healing tests adapt to minor UI or API changes to avoid unnecessary failures.",
+      "section": "2.2.3"
+    },
+    {
+      "q": "Which task best fits test control?",
+      "options": ["Recommending test reprioritisation and schedule changes", "Generating acceptance criteria", "Writing Gherkin scenarios", "Tokenizing logs"],
+      "answer": 0,
+      "explain": "Test control takes corrective action such as reprioritising, rescheduling or reallocating resources.",
+      "section": "2.2.4"
+    },
+    {
+      "q": "You must produce 200 test reports in an identical company template. Which technique fits best?",
+      "options": ["Meta prompting", "Few-shot prompting", "Prompt chaining", "Zero-shot prompting"],
+      "answer": 1,
+      "explain": "Few-shot suits repetitive tasks with a specific, constrained output format.",
+      "section": "2.2.5"
+    },
+    {
+      "q": "Which metric measures how many generated test scripts run without syntax or format errors?",
+      "options": ["Diversity", "Recall", "Execution success rate", "Relevance"],
+      "answer": 2,
+      "explain": "Execution success rate is the share of generated artefacts that run as-is.",
+      "section": "2.3.1"
+    },
+    {
+      "q": "Why must GenAI evaluation metrics be based on statistically relevant data?",
+      "options": ["Because LLM output is non-deterministic", "Because metrics are required by GDPR", "Because prompts are always long", "Because LLMs cannot be reviewed manually"],
+      "answer": 0,
+      "explain": "Output varies between runs, so one sample is not reliable evidence.",
+      "section": "2.3.1"
+    },
+    {
+      "q": "Creating two prompt versions and comparing them on the same metrics is called:",
+      "options": ["Output analysis", "A/B testing of prompts", "Prompt chaining", "User feedback integration"],
+      "answer": 1,
+      "explain": "A/B testing of prompts determines which phrasing or structure performs better.",
+      "section": "2.3.2"
+    }
+  ]
+}

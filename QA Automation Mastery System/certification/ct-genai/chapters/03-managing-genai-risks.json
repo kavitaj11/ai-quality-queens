@@ -1,0 +1,204 @@
+{
+  "number": 3,
+  "title": "Managing Risks of Generative AI in Software Testing",
+  "minutes": 160,
+  "summary": "Hallucinations, reasoning errors and bias in LLM output and how to detect and reduce them; taming non-determinism; data privacy and security threats; energy use; and the regulations and standards that apply.",
+  "keywords": ["hallucination", "reasoning error", "bias", "temperature", "context manipulation", "data privacy", "security", "vulnerability"],
+  "objectives": [
+    { "code": "GenAI-3.1.1", "level": "K1", "text": "Recall definitions of hallucinations, reasoning errors and biases." },
+    { "code": "GenAI-3.1.2", "level": "K3", "text": "Identify hallucinations, reasoning errors and biases in LLM output." },
+    { "code": "GenAI-3.1.3", "level": "K2", "text": "Summarise mitigation techniques for these defects in test tasks." },
+    { "code": "GenAI-3.1.4", "level": "K1", "text": "Recall mitigations for non-deterministic LLM behaviour." },
+    { "code": "GenAI-3.2.1", "level": "K2", "text": "Explain key data privacy and security risks of GenAI in testing." },
+    { "code": "GenAI-3.2.2", "level": "K2", "text": "Give examples of vulnerabilities in GenAI for testing." },
+    { "code": "GenAI-3.2.3", "level": "K2", "text": "Summarise mitigation strategies for privacy and security." },
+    { "code": "GenAI-3.3.1", "level": "K2", "text": "Explain how task and model usage affect energy consumption." },
+    { "code": "GenAI-3.4.1", "level": "K1", "text": "Recall regulations, standards and frameworks relevant to GenAI in testing." }
+  ],
+  "sections": [
+    {
+      "id": "3.1.1",
+      "title": "Hallucinations, reasoning errors and biases",
+      "lead": "Three kinds of LLM defect reduce the quality of generated testware. Non-determinism means a defect that seems fixed can reappear in another conversation.",
+      "points": [
+        "Hallucination: output that is factually wrong or irrelevant, such as fictitious test cases, non-working scripts or tests for acceptance criteria that do not exist.",
+        "Reasoning error: misreading cause and effect, conditional logic or step-by-step problems. LLMs rely on pattern matching rather than true logic, so planning and prioritisation tasks are exposed.",
+        "Bias: output that favours certain information or assumptions because of the training data, for example under-representing non-English perspectives in test data.",
+        "All three come from training data and the inherent limits of the transformer model."
+      ]
+    },
+    {
+      "id": "3.1.2",
+      "title": "Detecting the three defect types",
+      "lead": "Use review, automation or both. How much you check depends on the estimated risk of the task.",
+      "points": [
+        "Hallucinations: cross-verify against documentation, requirements and known behaviour; consult domain experts; run consistency checks across outputs.",
+        "Reasoning errors: validate the logical flow through reviews; test the output by running generated tests or scripts against the test object.",
+        "Bias: check that generated testware fairly represents the test strategy and coverage requirements, and look for under-represented test types such as non-functional tests."
+      ],
+      "lab": "HO-3.1.2a: Provoke at least two LLMs into inventing criteria not in the context, and vary prompts. HO-3.1.2b: Give a test-planning problem with an exact answer to an LLM, an SLM and a reasoning model and compare the reasoning."
+    },
+    {
+      "id": "3.1.3",
+      "title": "Mitigating hallucinations, reasoning errors and bias",
+      "lead": "These defects are most likely when prompts are poorly designed or context is missing.",
+      "points": [
+        "Provide complete context using the six-part prompt structure.",
+        "Divide prompts into manageable segments with prompt chaining and verify each step.",
+        "Use clear, interpretable data formats that are easy for the model to parse.",
+        "Select a model suited to the task.",
+        "Compare results across several LLMs to spot errors and pick the most reliable answer.",
+        "Chapter 4 adds two more techniques: retrieval-augmented generation and fine-tuning."
+      ]
+    },
+    {
+      "id": "3.1.4",
+      "title": "Reducing non-deterministic behaviour",
+      "lead": "Probabilistic sampling at inference causes variation, especially in long outputs. You can reduce it but not guarantee reproducibility.",
+      "points": [
+        "Lower the temperature to narrow the probability distribution and get more consistent output, at the cost of creativity and diversity.",
+        "Set a random seed, where supported, so the same pseudo-random sequence is used.",
+        "Automate parts of output verification for a structured, consistent evaluation."
+      ],
+      "tip": "Low temperature means more consistent but less creative output. High temperature means more varied output."
+    },
+    {
+      "id": "3.2.1",
+      "title": "Data privacy and security risks",
+      "lead": "GenAI may process sensitive or personal data, and LLM-powered test infrastructure can be attacked.",
+      "points": [
+        "Privacy: unintentional data exposure in outputs; lack of control over how tools store and use data; compliance risk under regulations such as GDPR.",
+        "Security: data breaches or unauthorised access to test infrastructure; attackers exploiting LLM weaknesses to change behaviour or extract data; malicious input that misleads the model."
+      ]
+    },
+    {
+      "id": "3.2.2",
+      "title": "Attack vectors in GenAI test processes",
+      "lead": "Know the four attack vectors and an example of each.",
+      "points": [],
+      "table": {
+        "head": ["Attack vector", "What it does", "Example"],
+        "rows": [
+          ["Context manipulation", "Requests designed to extract confidential training data", "Overflowing the context window with long prompts so the model leaks training snippets"],
+          ["Request manipulation", "Input that disrupts the AI's output", "An image that lures the model into another context and provokes hallucinated acceptance criteria"],
+          ["Data poisoning", "Manipulating training data", "Fake ratings given when evaluating an AI-generated test report"],
+          ["Malicious code generation", "Tricking the LLM into generating backdoors", "Generated code that opens a channel to a malicious IP address"]
+        ]
+      }
+    },
+    {
+      "id": "3.2.3",
+      "title": "Protecting privacy and security",
+      "lead": "GDPR does not ban GenAI but limits the lawful purpose, processing and storage of data. Combine several measures and involve security, legal and leadership.",
+      "points": [
+        "Data minimisation: avoid sensitive data unless legally allowed and use only what is necessary.",
+        "Anonymisation and pseudonymisation: mask or replace identifying data.",
+        "Secure storage and transmission: encryption and access control.",
+        "Training: policies and programmes for responsible use.",
+        "Systematic human review of generated output.",
+        "Comparison with another LLM's output.",
+        "Secure operating environment: a secure commercial offering, a secure cloud, or an on-premises model.",
+        "Regular security audits and staying current with best practice."
+      ],
+      "lab": "HO-3.2.3: Identify privacy and security risks and mitigations in a GenAI-for-testing case study."
+    },
+    {
+      "id": "3.3.1",
+      "title": "Energy consumption and CO₂ emissions",
+      "lead": "Energy use rises sharply with usage and with task complexity. Small per-request costs add up across millions of users.",
+      "points": [
+        "Generating one image with a powerful model can use about as much energy as fully charging a smartphone; generating text uses a small fraction of that.",
+        "Accurate figures are hard to obtain, but the collective CO₂ impact is significant.",
+        "Limit unnecessary model interactions and choose right-sized models."
+      ],
+      "lab": "HO-3.3.1: Use a simulator to calculate energy and CO₂ for different test tasks and models."
+    },
+    {
+      "id": "3.4.1",
+      "title": "Regulations, standards and frameworks",
+      "lead": "Four key references for GenAI in testing. Keep track of how they evolve.",
+      "points": [],
+      "table": {
+        "head": ["Name", "Type", "Relevance to testing"],
+        "rows": [
+          ["ISO/IEC 42001:2023", "Standard: AI management system", "Keeps GenAI use in testing consistent and reliable"],
+          ["ISO/IEC 23053:2022", "Standard: framework for AI systems using ML", "Data quality, transparency and safety across the AI lifecycle"],
+          ["EU AI Act", "Regulation: risk-based classification", "Transparency, accountability and bias mitigation obligations"],
+          ["NIST AI Risk Management Framework (US)", "Framework", "Fairness, transparency and security; avoids biased test results"]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "An LLM generates a test case for an acceptance criterion that does not exist in the user story. What is this?",
+      "options": ["Reasoning error", "Hallucination", "Bias", "Data poisoning"],
+      "answer": 1,
+      "explain": "Inventing irrelevant or non-existent content is a hallucination.",
+      "section": "3.1.1"
+    },
+    {
+      "q": "An LLM prioritises test cases but ignores a stated dependency, so a test runs before its prerequisite. What kind of defect is this?",
+      "options": ["Hallucination", "Bias", "Reasoning error", "Context manipulation"],
+      "answer": 2,
+      "explain": "Misreading conditional logic or step order in planning tasks is a reasoning error.",
+      "section": "3.1.1"
+    },
+    {
+      "q": "Which approach best detects reasoning errors in generated test scripts?",
+      "options": ["Lowering the temperature", "Running the generated scripts against the test object", "Pseudonymising the data", "Using a larger context window"],
+      "answer": 1,
+      "explain": "Output testing, running generated testware, reveals faulty logic.",
+      "section": "3.1.2"
+    },
+    {
+      "q": "Generated tests contain almost no performance or security tests although the strategy requires them. What should you suspect?",
+      "options": ["Bias in the LLM output", "A random seed problem", "Malicious code generation", "A too-small context window"],
+      "answer": 0,
+      "explain": "Under-representation of test types such as non-functional tests is a sign of bias.",
+      "section": "3.1.2"
+    },
+    {
+      "q": "Which is a recommended mitigation for hallucinations and reasoning errors?",
+      "options": ["Use ambiguous data formats to test robustness", "Split a complex prompt into chained steps and verify each one", "Always use the largest model", "Remove the role from the prompt"],
+      "answer": 1,
+      "explain": "Prompt chaining with verification catches errors early.",
+      "section": "3.1.3"
+    },
+    {
+      "q": "What is the effect of lowering an LLM's temperature?",
+      "options": ["More creative, varied output", "More consistent output but less diversity", "Larger context window", "Guaranteed reproducibility"],
+      "answer": 1,
+      "explain": "Lower temperature narrows the distribution; it reduces but does not eliminate variability.",
+      "section": "3.1.4"
+    },
+    {
+      "q": "Overloading the context window with very long prompts to make the model reveal training data is an example of:",
+      "options": ["Request manipulation", "Data poisoning", "Context manipulation", "Malicious code generation"],
+      "answer": 2,
+      "explain": "Context manipulation aims to extract confidential training data.",
+      "section": "3.2.2"
+    },
+    {
+      "q": "Which measure replaces customer names in test logs with non-identifying values before sending them to an LLM?",
+      "options": ["Data minimisation", "Anonymisation or pseudonymisation", "Security audit", "Temperature tuning"],
+      "answer": 1,
+      "explain": "Masking or replacing identifying information is anonymisation or pseudonymisation.",
+      "section": "3.2.3"
+    },
+    {
+      "q": "Which GenAI task generally consumes the most energy per request?",
+      "options": ["Generating a short text answer", "Generating an image with a powerful model", "Tokenizing a prompt", "Reading a system prompt"],
+      "answer": 1,
+      "explain": "Image generation can use about a full smartphone charge; text uses a small fraction.",
+      "section": "3.3.1"
+    },
+    {
+      "q": "Which reference is a regulation that classifies AI applications by risk level?",
+      "options": ["ISO/IEC 42001", "NIST AI RMF", "EU AI Act", "ISO/IEC 23053"],
+      "answer": 2,
+      "explain": "The EU AI Act is a legal regulation using risk classes; the others are standards or frameworks.",
+      "section": "3.4.1"
+    }
+  ]
+}

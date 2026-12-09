@@ -1,0 +1,159 @@
+{
+  "number": 5,
+  "title": "Deploying and Integrating Generative AI in Test Organizations",
+  "minutes": 80,
+  "summary": "Building a GenAI roadmap for testing: the risks of shadow AI, what a strategy must cover, how to select models, the three adoption phases, and how skills, teams and roles change.",
+  "keywords": ["shadow AI", "GenAI strategy", "LLM selection", "adoption phases", "prompt pattern", "community of practice"],
+  "objectives": [
+    { "code": "GenAI-5.1.1", "level": "K1", "text": "Recall the risks of shadow AI." },
+    { "code": "GenAI-5.1.2", "level": "K2", "text": "Explain key aspects of a GenAI strategy for testing." },
+    { "code": "GenAI-5.1.3", "level": "K2", "text": "Summarise criteria for selecting LLMs/SLMs for test tasks." },
+    { "code": "GenAI-5.1.4", "level": "K1", "text": "Recall the phases of adopting GenAI in a test organization." },
+    { "code": "GenAI-5.2.1", "level": "K2", "text": "Explain essential skills for testing with GenAI." },
+    { "code": "GenAI-5.2.2", "level": "K1", "text": "Recall strategies for building AI skills in test teams." },
+    { "code": "GenAI-5.2.3", "level": "K1", "text": "Recognise how test processes and roles shift with GenAI." }
+  ],
+  "sections": [
+    {
+      "id": "5.1.1",
+      "title": "Risks of shadow AI",
+      "lead": "Shadow AI is the use of unapproved, personal AI tools at work. A clear strategy and roadmap prevent it.",
+      "points": [
+        "Information security and privacy weaknesses: personal tools may lack robust security and lead to breaches.",
+        "Compliance and regulatory issues: unapproved tools can break standards and regulations, with legal consequences.",
+        "Vague intellectual property: unclear licensing can cause IP disputes, especially when copyrighted data is processed."
+      ]
+    },
+    {
+      "id": "5.1.2",
+      "title": "Key aspects of a GenAI strategy for testing",
+      "lead": "Start from measurable objectives, then align models, data, people, metrics and governance.",
+      "points": [
+        "Define measurable test objectives, such as higher productivity, shorter test cycles or better test quality.",
+        "Select LLMs aligned to those objectives, compatible with existing infrastructure and scalable.",
+        "Ensure input data quality and protect it with robust security procedures.",
+        "Provide technical and ethical training for test teams.",
+        "Collect metrics on the effectiveness of GenAI results (see 2.3.1).",
+        "Set process guidelines: rules for sensitive data, transparency about what was generated, and quality gates with review of generated testware."
+      ]
+    },
+    {
+      "id": "5.1.3",
+      "title": "Selecting LLMs and SLMs for test tasks",
+      "lead": "Few public benchmarks target testing, so evaluate models against your own tasks.",
+      "points": [
+        "Model performance on your targeted test tasks against your organization's benchmarks and metrics.",
+        "Fine-tuning potential with domain-specific data.",
+        "Recurring cost: licence fees and operating expenses within budget.",
+        "Community and support: active community and good documentation.",
+        "Models also differ by capabilities (multimodal, reasoning), technical features (context window size) and licensing (commercial or open source)."
+      ],
+      "lab": "HO-5.1.3: Estimate the recurring cost of a test task from input and output tokens, prompts and frequency, comparing at least one commercial and one open-source model."
+    },
+    {
+      "id": "5.1.4",
+      "title": "Three phases of GenAI adoption",
+      "lead": "Discovery, then initiation and usage definition, then utilisation and iteration. Different use cases can be in different phases at once.",
+      "points": [
+        "1. Discovery: build awareness and capability through training, model access and early experiments.",
+        "2. Initiation and usage definition: identify and prioritise use cases, evaluate LLM-powered infrastructure, build expertise and align with organizational needs.",
+        "3. Utilisation and iteration: integrate GenAI fully into test processes with continuous monitoring and measurement for sustainable, scalable benefit.",
+        "Address concerns such as fear of job displacement early, because they affect adoption and morale."
+      ],
+      "tip": "Order of phases: Discover → Initiate → Utilise."
+    },
+    {
+      "id": "5.2.1",
+      "title": "Essential skills for testing with GenAI",
+      "lead": "Testers combine domain and testing expertise with AI skills.",
+      "points": [
+        "Prompt engineering and prompt refinement techniques.",
+        "Understanding context windows and assessing LLM capabilities.",
+        "Methods to review and evaluate AI-generated testware.",
+        "Knowing GenAI risks and their common mitigations.",
+        "Data security: sanitise data (remove or mask sensitive information) and follow privacy-preserving prompting.",
+        "Environmental awareness: right-sized models and usage patterns that balance benefit against cost and energy."
+      ]
+    },
+    {
+      "id": "5.2.2",
+      "title": "Building GenAI capability in test teams",
+      "lead": "Learn by doing: practise with several models, follow structured learning paths and share knowledge.",
+      "points": [
+        "Guided exercises, peer learning and gradually adding AI to daily test tasks.",
+        "Progress from basic prompts to test-specific prompts and prompt patterns.",
+        "A prompt pattern is a reusable template that guides GenAI to consistent, reliable output.",
+        "Internal communities of practice meet regularly to share successes, challenges, prompt pattern libraries and lessons learned."
+      ]
+    },
+    {
+      "id": "5.2.3",
+      "title": "How test roles evolve",
+      "lead": "Testers become AI-assisted test specialists and test managers lead hybrid teams of people and GenAI tools.",
+      "points": [
+        "Testers add reviewing AI output, refining prompts and maintaining test-specific prompt libraries to their test-technique expertise.",
+        "Test managers add an AI-based test strategy, AI-based risk management, and monitoring and control of AI-based test processes.",
+        "Test managers balance human and AI capabilities, set AI governance for use cases, and keep both traditional testing skills and AI literacy in the team.",
+        "Managers coordinate GenAI-powered test agents as well as human testers."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": "A tester pastes production logs into a personal AI app that the company has not approved. This is an example of:",
+      "options": ["Prompt chaining", "Shadow AI", "Fine-tuning", "Meta prompting"],
+      "answer": 1,
+      "explain": "Using unapproved personal AI tools is shadow AI, with security, compliance and IP risks.",
+      "section": "5.1.1"
+    },
+    {
+      "q": "Which is a risk of shadow AI?",
+      "options": ["Improved model performance", "Vague intellectual property from unclear licensing", "Lower temperature", "Better data minimisation"],
+      "answer": 1,
+      "explain": "Unclear licensing can expose users to IP disputes.",
+      "section": "5.1.1"
+    },
+    {
+      "q": "Where should a GenAI strategy for testing start?",
+      "options": ["Choosing the most popular model", "Defining measurable test objectives for GenAI", "Building an in-house LLM", "Disabling human reviews"],
+      "answer": 1,
+      "explain": "Measurable objectives such as productivity or shorter cycles drive model selection and the rest of the strategy.",
+      "section": "5.1.2"
+    },
+    {
+      "q": "Which is NOT one of the syllabus criteria for selecting an LLM/SLM for test tasks?",
+      "options": ["Model performance on targeted test tasks", "Fine-tuning potential", "Recurring cost", "Number of social media followers of the vendor"],
+      "answer": 3,
+      "explain": "The criteria are performance, fine-tuning potential, recurring cost, and community and support.",
+      "section": "5.1.3"
+    },
+    {
+      "q": "In which adoption phase does a team identify and prioritise practical GenAI use cases?",
+      "options": ["Discovery", "Initiation and usage definition", "Utilisation and iteration", "Decommissioning"],
+      "answer": 1,
+      "explain": "Phase 2 identifies and prioritises use cases and evaluates infrastructure.",
+      "section": "5.1.4"
+    },
+    {
+      "q": "What is data sanitisation in the context of prompting?",
+      "options": ["Lowering temperature", "Removing or masking sensitive, personal or confidential data before sharing it with an LLM", "Deleting the context window", "Fine-tuning on clean data"],
+      "answer": 1,
+      "explain": "Sanitisation protects sensitive information in testware sent to LLMs.",
+      "section": "5.2.1"
+    },
+    {
+      "q": "What is a prompt pattern?",
+      "options": ["A reusable template for crafting effective prompts", "A type of hallucination", "A tokenization rule", "An attack vector"],
+      "answer": 0,
+      "explain": "Prompt patterns guide GenAI to consistent output and are shared in libraries.",
+      "section": "5.2.2"
+    },
+    {
+      "q": "Which new responsibility does the syllabus give test managers?",
+      "options": ["Writing all prompts personally", "Overseeing hybrid teams of people and GenAI-powered test agents", "Replacing testers with agents", "Avoiding AI governance"],
+      "answer": 1,
+      "explain": "Test managers coordinate both human testers and GenAI agents, with AI-based strategy and risk management.",
+      "section": "5.2.3"
+    }
+  ]
+}

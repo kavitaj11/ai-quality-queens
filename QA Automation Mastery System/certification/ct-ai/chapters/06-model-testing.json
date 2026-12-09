@@ -1,0 +1,231 @@
+{
+  "number": 6,
+  "title": "Model Testing for Machine Learning Systems",
+  "minutes": 225,
+  "summary": "The model-level risks and the tests that address them: documentation review, statistical functional performance testing, adversarial testing, metamorphic testing, drift testing, over- and underfitting checks, A/B testing and back-to-back testing.",
+  "keywords": ["ML model testing", "model documentation", "margin of error", "confidence level", "adversarial testing", "metamorphic testing", "metamorphic relation", "data drift", "concept drift", "overfitting", "underfitting", "A/B testing", "back-to-back testing"],
+  "objectives": [
+    { "code": "AI-6.1.1", "level": "K2", "text": "Give examples of test approaches that mitigate ML model risks." },
+    { "code": "AI-6.1.2", "level": "K2", "text": "Explain the purpose and focus of reviewing ML model documentation." },
+    { "code": "AI-6.1.3", "level": "K2", "text": "Explain ML functional performance testing of probabilistic systems." },
+    { "code": "AI-6.1.4", "level": "K2", "text": "Summarise adversarial testing." },
+    { "code": "AI-6.1.5", "level": "K3", "text": "Use metamorphic testing to derive test cases." },
+    { "code": "AI-6.1.7", "level": "K2", "text": "Explain drift testing of operational ML systems." },
+    { "code": "AI-6.1.8", "level": "K2", "text": "Explain how overfitting and underfitting are detected." },
+    { "code": "AI-6.1.9", "level": "K2", "text": "Explain A/B testing for ML systems." },
+    { "code": "AI-6.1.10", "level": "K2", "text": "Explain back-to-back testing for ML systems." }
+  ],
+  "sections": [
+    {
+      "id": "6.1.1",
+      "title": "Model risks and mitigations",
+      "lead": "Model testing covers functional risks (bias, overfitting, adversarial weakness), non-functional risks (robustness, performance) and deployment risks.",
+      "points": [],
+      "table": {
+        "head": ["Risk", "Mitigation"],
+        "rows": [
+          ["Biased or unfair model", "Testing for bias"],
+          ["Adversarial examples; lack of robustness to unexpected input", "Adversarial testing, fuzz testing"],
+          ["Overfitted or underfitted model", "Testing for overfitting and underfitting"],
+          ["Unacceptable data or concept drift", "Drift testing"],
+          ["Missing accuracy or recall targets", "ML functional performance testing"],
+          ["Functional incorrectness; test oracle problem", "Metamorphic, back-to-back and A/B testing"],
+          ["Poor requirements", "Requirements review, red teaming, exploratory testing"],
+          ["Poor model documentation", "Model documentation review"],
+          ["Model updates introduce defects or reduce performance", "Back-to-back testing, A/B testing"],
+          ["Updated model fails or regresses on deployment", "Smoke testing, regression testing"],
+          ["Security, safety, privacy or harmful outputs", "Red teaming"],
+          ["Side-effects, reward hacking, unethical model, API defects", "Side-effects, reward hacking, ethical system and API testing"]
+        ]
+      }
+    },
+    {
+      "id": "6.1.2",
+      "title": "Model documentation review",
+      "lead": "Models are black boxes and change often, so documentation is the main way developers, testers and regulators understand and trust them.",
+      "points": [
+        "Frameworks: Model Cards (intended use, evaluation results, ethics) and Datasheets for Datasets (motivation, composition, collection, uses).",
+        "Checklist areas: General, Design, Usage, Datasets, Testing, Functional, Non-functional and Operational (deployment, monitoring, retraining, rollback, deprecation, explainability).",
+        "Review aims: find missing, inaccurate or inconsistent information; improve clarity; improve maintainability; give enough detail for testing and deployment; verify regulatory requirements.",
+        "For high-risk systems under the EU AI Act, passing a documentation audit is often a deployment prerequisite."
+      ]
+    },
+    {
+      "id": "6.1.3",
+      "title": "Statistical ML functional performance testing",
+      "lead": "Move beyond pass or fail: state acceptance criteria as a metric, a margin of error (MoE) and a confidence level (CL), then test on a large, independent, representative dataset.",
+      "points": [
+        "With more tests, either fix the CL so the MoE shrinks (more precise), or fix the MoE so the CL rises (more certain).",
+        "Example: 98% accuracy with ±4% MoE at 95% CL needs 601 test cases, of which at least 589 must pass.",
+        "Sequential testing can stop early: with consistently high accuracy, the required MoE is reached after about 170 tests.",
+        "Safety-critical example: 99% reliability with 95% confidence needs 299 test cases, all passing.",
+        "Report with confidence, for example: accuracy 94% ±4% at 95% CL.",
+        "The exam does not ask you to compute these formulae; understand the concepts."
+      ],
+      "terms": [
+        { "term": "Margin of error (MoE)", "def": "The ± range around the measured value." },
+        { "term": "Confidence level (CL)", "def": "How certain you are that the true value lies within the margin of error." }
+      ]
+    },
+    {
+      "id": "6.1.4",
+      "title": "Adversarial testing",
+      "lead": "Feed slightly perturbed inputs, often invisible to people, to make the model mispredict. Successful inputs are adversarial examples.",
+      "points": [
+        "Findings let developers add safeguards against accidental adversarial examples and malicious adversarial attacks.",
+        "Black-box: build an equivalent model whose internals are known, craft examples on it and rely on transferability to the original; or use brute force with huge numbers of tests.",
+        "White-box: knowing architecture, parameters and training makes crafting examples easier.",
+        "Can be manual or automated; keeping up with evolving attack techniques is an ongoing challenge."
+      ]
+    },
+    {
+      "id": "6.1.5",
+      "title": "Metamorphic testing",
+      "lead": "Derive follow-up tests from a passed source test using a metamorphic relation (MR) that says how a change in input should change the output. Check relationships, not absolute values.",
+      "points": [
+        "Test objectives: consistency, monotonicity (output moves in a direction) and invariance (output stays stable).",
+        "Use it when there is no affordable oracle, the system is a black box, or relational properties are enough for confidence.",
+        "Example: in a life-expectancy model, increasing cigarettes smoked should decrease predicted age at death (monotonicity).",
+        "Derive MRs from domain knowledge, requirements or physical laws; validate them by expert review or reference models.",
+        "Wrong or incomplete MRs give false confidence, and MT misses some absolute errors, so combine it with other techniques."
+      ],
+      "terms": [
+        { "term": "Source test case", "def": "The original, usually passed, test." },
+        { "term": "Follow-up test case", "def": "A test derived from the source by applying a metamorphic relation." }
+      ],
+      "lab": "6.1.6 Hands-on: derive MRs (some with equal and some with different expected outputs), create source tests, derive follow-up tests and run them."
+    },
+    {
+      "id": "6.1.7",
+      "title": "Drift testing",
+      "lead": "Data drift is a change in the input data. Concept drift is a change in the relationship between input and correct output.",
+      "points": [
+        "Data drift example: a spam filter meets new phishing styles that did not exist in training.",
+        "Concept drift example: new regulations make a once low-risk transaction type high-risk.",
+        "Dynamic drift testing compares output with current ground truth from user feedback, direct (ratings) or indirect (what users watched), against a threshold.",
+        "Static drift testing compares input and output distributions statistically (for example Kolmogorov-Smirnov) without ground truth."
+      ],
+      "tip": "Data drift: the inputs changed. Concept drift: what the inputs mean changed."
+    },
+    {
+      "id": "6.1.8",
+      "title": "Overfitting and underfitting",
+      "lead": "A model can be overfitted, underfitted or right-fitted. Test for this during training, evaluation and tuning.",
+      "points": [
+        "Overfitting: learns noise in the training data and generalises poorly. Detect it when performance on an independent test set (with some rare examples) is much worse than on the validation set.",
+        "Underfitting: too simple, or missing important features. Detect it when metrics are consistently low on both training and validation sets.",
+        "Learning curves: training and validation errors that stay high and close together without improving indicate underfitting."
+      ]
+    },
+    {
+      "id": "6.1.9",
+      "title": "A/B testing",
+      "lead": "Compare two variants on the same inputs statistically to decide which is better, typically using the existing system as a partial oracle.",
+      "points": [
+        "Classic example: two email offers sent to halves of a marketing list.",
+        "Used for model updates, provided acceptance criteria such as ML performance metrics are agreed.",
+        "Works for complex systems too, such as comparing average commute times for two versions of a city routing system.",
+        "Self-learning systems: test after each change and revert if it is not an improvement.",
+        "It does not generate test cases. Common statistics: t-test, z-test, chi-squared and Mann-Whitney U."
+      ]
+    },
+    {
+      "id": "6.1.10",
+      "title": "Back-to-back testing",
+      "lead": "Run the same inputs through the system under test and an alternative version (a pseudo-oracle) and compare outputs to find defects.",
+      "points": [
+        "Only test inputs are needed, not expected results; inputs can come from regression suites or training data.",
+        "The pseudo-oracle should not share components, or both may contain the same defect. It is often built by an independent team with different frameworks or algorithms; conventional software can serve too.",
+        "For functional comparison the pseudo-oracle need not meet non-functional requirements, so it can be cheaper.",
+        "Valuable when migrating a model to a new environment and for spotting subtle defects on edge cases.",
+        "A/B testing compares variants with metrics and statistics; back-to-back testing detects defects."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which test approach mitigates the risk that a model update reduces ML functional performance?",
+      "options": ["Fuzz testing", "A/B testing", "Model documentation review", "Installability testing"],
+      "answer": 1,
+      "explain": "A/B testing determines whether the updated variant performs at least as well as the previous one.",
+      "section": "6.1.1"
+    },
+    {
+      "q": "Which documentation framework gives a concise overview of a model's intended uses, evaluation results and ethical considerations?",
+      "options": ["Datasheets for Datasets", "Model Cards", "ISO/IEC 25059", "LIME"],
+      "answer": 1,
+      "explain": "Model Cards document models; Datasheets for Datasets document datasets.",
+      "section": "6.1.2"
+    },
+    {
+      "q": "You keep the confidence level fixed and run more tests. What happens?",
+      "options": ["The margin of error decreases and the result is more precise", "The confidence level falls", "Accuracy automatically rises", "Nothing changes"],
+      "answer": 0,
+      "explain": "With CL fixed, more tests shrink the MoE.",
+      "section": "6.1.3"
+    },
+    {
+      "q": "Which is a correctly stated statistical test result?",
+      "options": ["The model passed", "The model achieved 94% accuracy ±4% at the 95% confidence level", "The model is 100% correct", "The model failed 3 tests"],
+      "answer": 1,
+      "explain": "Results are reported with a margin of error and confidence level.",
+      "section": "6.1.3"
+    },
+    {
+      "q": "In black-box adversarial testing, what property allows examples crafted on an equivalent model to work on the original?",
+      "options": ["Monotonicity", "Transferability", "Intervenability", "Overfitting"],
+      "answer": 1,
+      "explain": "Equivalent models are assumed to share classification boundaries, so adversarial examples transfer.",
+      "section": "6.1.4"
+    },
+    {
+      "q": "A route planner returns 10 km from A to B. A metamorphic relation says the reverse route B to A on two-way roads should be about the same. Which objective is this?",
+      "options": ["Monotonicity", "Invariance", "Precision", "Recall"],
+      "answer": 1,
+      "explain": "Invariance expects output to stay stable under the change.",
+      "section": "6.1.5"
+    },
+    {
+      "q": "When is metamorphic testing typically chosen over oracle-based testing?",
+      "options": ["When exact expected outputs are easy to obtain", "When no reliable expected outputs exist and relational properties are enough", "Only for UI tests", "When the model is white-box and simple"],
+      "answer": 1,
+      "explain": "MT addresses the oracle problem by checking relationships between outputs.",
+      "section": "6.1.5"
+    },
+    {
+      "q": "New financial regulations reclassify a transaction type from low-risk to high-risk. What has occurred?",
+      "options": ["Data drift", "Concept drift", "Overfitting", "Label noise"],
+      "answer": 1,
+      "explain": "The relationship between input and correct output changed: concept drift.",
+      "section": "6.1.7"
+    },
+    {
+      "q": "Static drift testing differs from dynamic drift testing because it:",
+      "options": ["Needs user ratings", "Compares input and output distributions statistically without needing current ground truth", "Runs only before deployment", "Uses red teaming"],
+      "answer": 1,
+      "explain": "Dynamic drift testing relies on user feedback as ground truth; static uses distribution tests such as Kolmogorov-Smirnov.",
+      "section": "6.1.7"
+    },
+    {
+      "q": "Training and validation errors are both high and close together, and do not improve. What does this indicate?",
+      "options": ["Overfitting", "Underfitting", "A right-fitted model", "Data drift"],
+      "answer": 1,
+      "explain": "Consistently poor performance on both sets indicates underfitting.",
+      "section": "6.1.8"
+    },
+    {
+      "q": "What is the main difference between A/B testing and back-to-back testing?",
+      "options": ["A/B testing compares variants with metrics and statistics; back-to-back testing compares outputs with a pseudo-oracle to detect defects", "They are identical", "Back-to-back testing needs expected results", "A/B testing generates test cases"],
+      "answer": 0,
+      "explain": "A/B decides which variant is better; back-to-back finds defects.",
+      "section": "6.1.10"
+    },
+    {
+      "q": "Why should a back-to-back pseudo-oracle avoid sharing software components with the system under test?",
+      "options": ["To lower cost", "Because shared defects could make both outputs match even when both are wrong", "Because regulations require it", "To improve inference speed"],
+      "answer": 1,
+      "explain": "Independence avoids common-mode defects hiding failures.",
+      "section": "6.1.10"
+    }
+  ]
+}

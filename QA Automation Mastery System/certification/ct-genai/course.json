@@ -1,0 +1,19 @@
+{
+  "id": "ct-genai",
+  "order": 1,
+  "code": "CT-GenAI",
+  "title": "Testing with Generative AI",
+  "version": "Syllabus v1.1",
+  "level": "ISTQB® Specialist",
+  "icon": "✦",
+  "summary": "Use large language models as a testing partner: write structured prompts, apply them to analysis, design, automation and reporting, catch hallucinations, and plan how a test team adopts GenAI safely.",
+  "audience": "Testers, test analysts, automation engineers and test managers who use, or plan to use, GenAI tools in their test process.",
+  "outcomes": [
+    "Understand the concepts, capabilities and limitations of generative AI.",
+    "Build practical prompting skills for software test tasks.",
+    "Recognise and mitigate the risks of using GenAI in testing.",
+    "Know how LLM-powered test infrastructure, RAG, agents and fine-tuning fit together.",
+    "Contribute to a GenAI strategy and adoption roadmap for a test organization."
+  ],
+  "source": "Based on the ISTQB® Certified Tester Testing with Generative AI (CT-GenAI) syllabus v1.1 (27 April 2026). Syllabus © 2025 authors Abbas Ahmad, Gualtiero Bazzana, Alessandro Collino, Olivier Denoo and Bruno Legeard, copyright transferred to ISTQB®."
+}

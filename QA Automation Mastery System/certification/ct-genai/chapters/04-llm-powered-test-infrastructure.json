@@ -1,0 +1,146 @@
+{
+  "number": 4,
+  "title": "LLM-Powered Test Infrastructure for Software Testing",
+  "minutes": 110,
+  "summary": "How LLM-powered test tools are built, how retrieval-augmented generation grounds answers in your own documents, what LLM-powered agents can automate, and how fine-tuning and LLMOps put GenAI into production.",
+  "keywords": ["test infrastructure", "retrieval-augmented generation", "vector database", "LLM-powered agent", "fine-tuning", "LLMOps"],
+  "objectives": [
+    { "code": "GenAI-4.1.1", "level": "K2", "text": "Explain key architectural components of LLM-powered test infrastructure." },
+    { "code": "GenAI-4.1.2", "level": "K2", "text": "Summarise retrieval-augmented generation." },
+    { "code": "GenAI-4.1.3", "level": "K2", "text": "Explain the role of LLM-powered agents in automating test processes." },
+    { "code": "GenAI-4.2.1", "level": "K2", "text": "Explain fine-tuning of language models for test tasks." },
+    { "code": "GenAI-4.2.2", "level": "K2", "text": "Explain LLMOps for deploying and managing LLMs for testing." }
+  ],
+  "sections": [
+    {
+      "id": "4.1.1",
+      "title": "Architecture of an LLM-powered test tool",
+      "lead": "A front end, a back end, external data sources and an LLM. The LLM is a reasoning component, not just a server.",
+      "points": [
+        "Front end: the interface where testers enter queries or commands.",
+        "Back end: handles authentication, data retrieval, prompt preparation and calls to the LLM.",
+        "LLM: a third-party service via API or an in-house model, responding to structured prompts.",
+        "Unlike scripted chatbots, it generates insights dynamically from requirements, code or test results.",
+        "The back end draws on relational databases (structured data such as test cases) and vector databases (semantic retrieval with embeddings).",
+        "The back end post-processes raw LLM output so it fits the test process before showing it."
+      ]
+    },
+    {
+      "id": "4.1.2",
+      "title": "Retrieval-augmented generation (RAG)",
+      "lead": "RAG adds your own data sources to the response, making answers more relevant and accurate without changing the model.",
+      "points": [
+        "Preprocessing: split documents into chunks (for example 256 to 512 tokens), clean them, encode each as an embedding and store them in a vector database.",
+        "Step 1, retrieval: encode the user query and fetch the chunks most semantically similar to it.",
+        "Step 2, generation: pass the retrieved chunks to the LLM as context, which combines them with its own knowledge for a grounded answer.",
+        "In testing, RAG lets tools use the latest specifications, requirements, repositories and test data for analysis and design."
+      ],
+      "tip": "RAG = Retrieval then Generation. The pre-trained model itself is not changed.",
+      "lab": "HO-4.1.2: Compare an LLM's answer to a test task with and without RAG over supplied documents."
+    },
+    {
+      "id": "4.1.3",
+      "title": "LLM-powered agents",
+      "lead": "Agents can act: they call predefined functions (tools) to work with external systems, semi-autonomously or autonomously.",
+      "points": [
+        "Autonomous agents work independently with minimal human input, using rules, reinforcement learning and feedback loops.",
+        "Semi-autonomous agents work with periodic human oversight to keep output on goal.",
+        "Multi-agent architectures coordinate several specialised agents; this coordination is called orchestration.",
+        "Agents in test tools can cover analysis, design, implementation, execution and reporting, moving from script-based to goal-driven automation.",
+        "They inherit LLM hallucinations, reasoning errors and bias. Mitigate with automated verification of results or semi-autonomous agents for critical tasks."
+      ],
+      "lab": "HO-4.1.3: Observe an agent automating a repetitive test task: its input, behaviour and results."
+    },
+    {
+      "id": "4.2.1",
+      "title": "Fine-tuning LLMs and SLMs for test tasks",
+      "lead": "Fine-tuning further trains a pre-trained model on a targeted dataset so it learns domain knowledge, vocabulary and formats.",
+      "points": [
+        "Example: train on the organization's user stories and test cases so the model writes test cases in the house format and terminology.",
+        "Fine-tuned SLMs can reach high performance on specific tasks with far less compute than LLMs.",
+        "Challenges: high-quality task-specific data to avoid bias; overfitting (too specialised to training data); opacity of the model's reasoning; heavy compute needs for LLMs."
+      ],
+      "terms": [
+        { "term": "Overfitting", "def": "The model fits its training data so closely that it performs poorly on new data." },
+        { "term": "Opacity", "def": "Lack of transparency in how the model reaches its output, which complicates debugging." }
+      ],
+      "lab": "HO-4.2.1: Watch a fine-tuning run: choose a model, prepare a task dataset, train, then prompt the tuned model and judge the output."
+    },
+    {
+      "id": "4.2.2",
+      "title": "LLMOps",
+      "lead": "LLMOps covers the practices, tools and processes for developing, deploying and maintaining LLMs in production. The right decisions depend on how you use GenAI.",
+      "points": [
+        "Using an AI chatbot: manage privacy, security and cost; choose LLM-as-a-service with assurances or in-house open-source models.",
+        "Using a test tool with GenAI features: the same concerns plus the vendor's data security and performance assurances, with cost-benefit and risk analysis.",
+        "Building an in-house GenAI test tool: full control of privacy and security, but plan compute, storage, staff training and validation processes, and you need the expertise.",
+        "The approaches can run side by side and can add RAG or fine-tuning."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": "In an LLM-powered test tool, which component handles authentication, data retrieval and prompt preparation?",
+      "options": ["Front end", "Back end", "Vector database", "The LLM"],
+      "answer": 1,
+      "explain": "The back end processes user input and manages calls to the LLM.",
+      "section": "4.1.1"
+    },
+    {
+      "q": "What is a vector database used for in LLM-powered test infrastructure?",
+      "options": ["Storing test execution logs in tables", "Semantic retrieval of related content using embeddings", "Hosting the front end", "Fine-tuning the model"],
+      "answer": 1,
+      "explain": "Vector databases store embeddings for similarity-based retrieval.",
+      "section": "4.1.1"
+    },
+    {
+      "q": "What are the two steps of RAG when processing a user prompt?",
+      "options": ["Tokenization then embedding", "Retrieval then generation", "Training then inference", "Chunking then fine-tuning"],
+      "answer": 1,
+      "explain": "Relevant chunks are retrieved by similarity, then the LLM generates a response using them.",
+      "section": "4.1.2"
+    },
+    {
+      "q": "Which statement about RAG is true?",
+      "options": ["It retrains the model weights on company data", "It adds relevant external data to the prompt without changing the model", "It removes the need for a context window", "It works only with images"],
+      "answer": 1,
+      "explain": "RAG grounds answers in retrieved data; the pre-trained model is unchanged.",
+      "section": "4.1.2"
+    },
+    {
+      "q": "What distinguishes an LLM-powered agent from a traditional chatbot?",
+      "options": ["It never hallucinates", "It can act by invoking tools to interact with external systems", "It has no LLM inside", "It cannot be supervised"],
+      "answer": 1,
+      "explain": "Agents call predefined functions (tools) to take actions.",
+      "section": "4.1.3"
+    },
+    {
+      "q": "For a safety-critical test task, which agent setup is recommended?",
+      "options": ["Fully autonomous agent with no checks", "Semi-autonomous agent or automated verification of its results", "A chatbot without tools", "Multiple agents with no orchestration"],
+      "answer": 1,
+      "explain": "Agents share LLM defects, so critical tasks need oversight or verification.",
+      "section": "4.1.3"
+    },
+    {
+      "q": "A team fine-tunes an SLM instead of an LLM. What is the main benefit?",
+      "options": ["It removes all bias", "High task-specific performance with lower computational overhead", "It needs no training data", "It eliminates opacity"],
+      "answer": 1,
+      "explain": "SLMs are less resource-intensive and can perform well on focused tasks after fine-tuning.",
+      "section": "4.2.1"
+    },
+    {
+      "q": "Which is a challenge of fine-tuning?",
+      "options": ["Overfitting to the training data", "Too few parameters in LLMs", "Inability to learn vocabulary", "Lack of a context window"],
+      "answer": 0,
+      "explain": "Overfitting harms performance on new data; quality data, opacity and compute are the other challenges.",
+      "section": "4.2.1"
+    },
+    {
+      "q": "Which approach gives the most control over data privacy but needs the most in-house expertise?",
+      "options": ["Using a public AI chatbot", "Buying a test tool with GenAI features", "Developing an in-house GenAI-based test tool", "Using no LLMOps"],
+      "answer": 2,
+      "explain": "In-house development maximises control but requires planning, resources and expertise.",
+      "section": "4.2.2"
+    }
+  ]
+}

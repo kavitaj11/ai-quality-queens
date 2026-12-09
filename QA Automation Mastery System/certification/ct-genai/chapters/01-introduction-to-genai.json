@@ -1,0 +1,181 @@
+{
+  "number": 1,
+  "title": "Introduction to Generative AI for Software Testing",
+  "minutes": 100,
+  "summary": "Where generative AI sits in the AI landscape, how LLMs turn text into tokens and predictions, the kinds of LLMs you will meet, and how testers use them through chatbots or LLM-powered tools.",
+  "keywords": ["AI chatbot", "context window", "deep learning", "embedding", "foundation LLM", "instruction-tuned LLM", "reasoning LLM", "multimodal model", "symbolic AI", "tokenization", "transformer"],
+  "objectives": [
+    { "code": "GenAI-1.1.1", "level": "K1", "text": "Recall the types of AI: symbolic AI, classical machine learning, deep learning and generative AI." },
+    { "code": "GenAI-1.1.2", "level": "K2", "text": "Explain the basics of generative AI and large language models." },
+    { "code": "GenAI-1.1.3", "level": "K2", "text": "Distinguish foundation, instruction-tuned and reasoning LLMs." },
+    { "code": "GenAI-1.1.4", "level": "K2", "text": "Write and run a prompt for a test task using a multimodal LLM." },
+    { "code": "GenAI-1.2.1", "level": "K2", "text": "Give examples of key LLM capabilities for test tasks." },
+    { "code": "GenAI-1.2.2", "level": "K2", "text": "Compare interaction models when using GenAI for testing." }
+  ],
+  "sections": [
+    {
+      "id": "1.1",
+      "title": "Generative AI foundations at a glance",
+      "lead": "GenAI uses large pre-trained models to produce human-like text, images or code. LLMs are GenAI models trained on huge text datasets.",
+      "points": [
+        "Tokenization breaks text into units the model can process.",
+        "The context window limits how much information the model considers at once.",
+        "Multimodal models process several data types, such as text, images and audio.",
+        "Across the whole test process, LLMs can review acceptance criteria, draft test cases and scripts, spot likely defects, analyse defect patterns, synthesise test data and write documentation."
+      ]
+    },
+    {
+      "id": "1.1.1",
+      "title": "The AI spectrum",
+      "lead": "Four families of AI solve problems in different ways. GenAI's advantage for testing is that a pre-trained model can be used directly, with no extra training phase.",
+      "points": [
+        "Symbolic AI represents knowledge with symbols and logical rules, mimicking human decision-making with a rule-based system.",
+        "Classical machine learning is data-driven. It needs data preparation, feature selection and training, and suits tasks such as defect categorisation or predicting problems.",
+        "Deep learning uses neural networks that learn features automatically from large, complex data like images, audio or text. Humans may still annotate data, tune models or validate results.",
+        "Generative AI uses deep learning to create new content (text, images, code) by mimicking patterns in its training data.",
+        "Using a pre-trained model without retraining is convenient, but it brings risks covered in Chapter 3."
+      ],
+      "tip": "Remember the order from rules to data to neural networks to content generation: symbolic → classical ML → deep learning → GenAI."
+    },
+    {
+      "id": "1.1.2",
+      "title": "Basics of generative AI and LLMs",
+      "lead": "LLMs are built on the generative pre-trained transformer. They predict the next token, so their output is statistically plausible, and plausible is not necessarily correct.",
+      "points": [
+        "Small language models (SLMs) have fewer parameters and offer lightweight, focused solutions.",
+        "Tokenization splits input into tokens (a character, sub-word or word) so each can be processed while keeping overall context.",
+        "Embeddings turn each token into a vector in a high-dimensional space. Tokens with similar meaning sit close together.",
+        "The transformer learns how tokens relate across long sequences and uses that to predict the next token during inference.",
+        "LLMs are non-deterministic: probabilistic inference and hyperparameter settings mean the same input can give different outputs.",
+        "A larger context window keeps longer passages coherent (for example, large test logs) but increases computation and processing time."
+      ],
+      "terms": [
+        { "term": "Token", "def": "A unit of text, from a single character up to a word, that the model processes." },
+        { "term": "Embedding", "def": "A numeric vector that captures a token's meaning, syntax and context." },
+        { "term": "Context window", "def": "The amount of preceding text, measured in tokens, that the model can consider when responding." }
+      ],
+      "lab": "HO-1.1.2: Run a tokenizer on sample test text, examine how words and punctuation are split, and measure token counts to see how input length affects context-window limits and efficiency."
+    },
+    {
+      "id": "1.1.3",
+      "title": "Foundation, instruction-tuned and reasoning LLMs",
+      "lead": "LLMs are trained in progressively specialised stages, giving three categories. Pick the one that matches how much reasoning the test task needs.",
+      "points": [
+        "Foundation LLMs are general-purpose models trained on vast, diverse data. They are flexible but usually need adaptation for specific tasks.",
+        "Instruction-tuned LLMs are foundation models fine-tuned on prompt-and-response pairs, so they follow instructions and user intent better.",
+        "Reasoning LLMs extend instruction-tuned models with training on logical inference, multi-step problem-solving and chain-of-thought, which suits high-cognitive-load technical tasks.",
+        "Testing uses both instruction-tuned (non-reasoning) and reasoning models; the choice depends on the task's complexity."
+      ]
+    },
+    {
+      "id": "1.1.4",
+      "title": "Multimodal LLMs and vision-language models",
+      "lead": "Multimodal LLMs handle text, images, sound and video. Vision-language models combine visual and textual input.",
+      "points": [
+        "Tokenization is adapted per data type; for example, images are converted to embeddings by a vision-language model before the transformer processes them.",
+        "Vision-language models support image captioning, visual question answering and checking that text and visuals agree.",
+        "Testers can feed screenshots and GUI wireframes together with user stories or defect reports to find gaps between expected and actual screens.",
+        "They can also generate test cases that combine textual data with visual cues, increasing coverage."
+      ],
+      "lab": "HO-1.1.4: Review a given prompt with both text and an image, run it on a multimodal LLM, and verify the response for a test task."
+    },
+    {
+      "id": "1.2.1",
+      "title": "Key LLM capabilities for test tasks",
+      "lead": "LLMs can interpret requirements, specifications, screenshots, code, test cases and defect reports, and generate testware from them.",
+      "points": [
+        "Requirements analysis: find ambiguities, inconsistencies and missing information, and suggest clarifying questions for stakeholders.",
+        "Test case creation: suggest test objectives and test cases from the test basis.",
+        "Test oracle generation: help produce expected results.",
+        "Test data generation: create datasets, boundary values and data combinations.",
+        "Test automation: write scripts from test case descriptions and improve existing scripts.",
+        "Test result analysis: summarise results and classify anomalies by severity and priority.",
+        "Testware creation: draft and maintain test plans, test reports and defect reports."
+      ]
+    },
+    {
+      "id": "1.2.2",
+      "title": "AI chatbots versus LLM-powered testing applications",
+      "lead": "Testers reach LLMs in two complementary ways. Either way, results depend on strong prompt engineering.",
+      "points": [
+        "AI chatbots give a conversational interface with immediate, context-aware answers. Prompt chaining lets testers refine output step by step.",
+        "Chatbots suit routine tasks, exploratory testing, fast feedback, clarifying concepts and onboarding new testers; non-technical stakeholders can use them too.",
+        "LLM-powered testing applications integrate LLMs through APIs to perform well-defined, often automated tasks such as test case generation, defect analysis or test data synthesis.",
+        "Applications offer more customisation and scale, and can host AI agents that take on specific testing roles (Chapter 4)."
+      ],
+      "table": {
+        "head": ["", "AI chatbot", "LLM-powered application"],
+        "rows": [
+          ["Interface", "Conversational, natural language", "Embedded in test tools via API"],
+          ["Best for", "Fast feedback, exploration, learning", "Repeatable, automated, scalable tasks"],
+          ["Flexibility", "High, ad hoc", "Customised to the organization's workflow"]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which type of AI represents knowledge using symbols and logical rules?",
+      "options": ["Classical machine learning", "Symbolic AI", "Deep learning", "Generative AI"],
+      "answer": 1,
+      "explain": "Symbolic AI is rule-based and mimics human decision-making with symbols and logic.",
+      "section": "1.1.1"
+    },
+    {
+      "q": "What is the key advantage of GenAI for software testing compared with classical machine learning?",
+      "options": ["It never produces incorrect output", "It needs no prompts", "Pre-trained models can be applied to test tasks without an additional training phase", "It is always deterministic"],
+      "answer": 2,
+      "explain": "Classical ML needs data preparation and training; a pre-trained LLM can be applied directly, though with risks.",
+      "section": "1.1.1"
+    },
+    {
+      "q": "What do embeddings represent in an LLM?",
+      "options": ["The maximum number of tokens in a prompt", "Numeric vectors capturing the meaning and context of tokens", "The temperature of the model", "The rules a chatbot follows"],
+      "answer": 1,
+      "explain": "Embeddings map tokens into a high-dimensional space where similar meanings are close together.",
+      "section": "1.1.2"
+    },
+    {
+      "q": "A tester sends the same prompt twice and gets two different sets of test cases. What explains this?",
+      "options": ["The context window was too small", "The model is non-deterministic because inference is probabilistic", "The prompt had no role", "The model was a vision-language model"],
+      "answer": 1,
+      "explain": "Probabilistic inference and hyperparameter settings make LLM output vary for the same input.",
+      "section": "1.1.2"
+    },
+    {
+      "q": "What is the trade-off of a larger context window?",
+      "options": ["Better coherence over long inputs but more computation and processing time", "Fewer hallucinations but no multimodal input", "Lower cost but less accuracy", "Deterministic output but shorter answers"],
+      "answer": 0,
+      "explain": "A larger window helps with long inputs such as test logs, but raises computational complexity and time.",
+      "section": "1.1.2"
+    },
+    {
+      "q": "Which LLM type is fine-tuned on prompt-and-response pairs to follow human instructions better?",
+      "options": ["Foundation LLM", "Instruction-tuned LLM", "Small language model", "Vision-language model"],
+      "answer": 1,
+      "explain": "Instruction tuning aligns a foundation model with instructions using paired prompts and expected responses.",
+      "section": "1.1.3"
+    },
+    {
+      "q": "A team wants to compare a GUI screenshot with the user story it implements. Which model is most suitable?",
+      "options": ["A symbolic AI expert system", "A text-only SLM", "A multimodal LLM with a vision-language model", "A classical ML classifier"],
+      "answer": 2,
+      "explain": "Vision-language models combine visual and textual input and can find discrepancies between them.",
+      "section": "1.1.4"
+    },
+    {
+      "q": "Which is an example of the LLM capability 'test result analysis'?",
+      "options": ["Generating boundary values", "Summarising results and classifying anomalies by severity and priority", "Drafting a test plan", "Asking stakeholders clarifying questions"],
+      "answer": 1,
+      "explain": "Test result analysis covers summaries and anomaly classification.",
+      "section": "1.2.1"
+    },
+    {
+      "q": "What best distinguishes LLM-powered testing applications from AI chatbots?",
+      "options": ["They do not need prompt engineering", "They integrate LLMs via APIs to perform well-defined, often automated tasks at scale", "They are only for non-technical stakeholders", "They cannot use AI agents"],
+      "answer": 1,
+      "explain": "Applications embed LLMs into test tooling for customised, scalable automation; both approaches still need good prompts.",
+      "section": "1.2.2"
+    }
+  ]
+}

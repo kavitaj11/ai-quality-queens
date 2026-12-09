@@ -2,10 +2,11 @@
 const main = document.querySelector('main');
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const storageKey = 'ai-quality-queens.mastery.v1';
-let data, state = { lessons: {}, weeks: {} };
+let data, state = { lessons: {}, weeks: {}, cert: {} };
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey));
   if (saved?.lessons && saved?.weeks) state = saved;
+  state.cert = state.cert || {};
 } catch { /* Progress is optional when storage is unavailable. */ }
 function save() {
   try { localStorage.setItem(storageKey, JSON.stringify(state)); }
@@ -19,11 +20,12 @@ const lessonLink = (m,t) => '<a class="item" href="'+route(m,t)+'">'+esc(t.title
 const back = '<a class="back" href="#/">← Curriculum</a>';
 const beginnerTrack = 'Fast Track QA Mastery for Beginners by AI Quality Queens';
 const professionalTrack = 'AI QA Mastery for Professionals by AI Quality Queens';
+const certTrackTitle = 'AI Testing Certification by AI Quality Queens';
 function dashboard(professional = false) {
   const topics = allTopics(), count = professional ? data.ai.filter(([, ,url])=>state.weeks['ai/'+url]).length : topics.filter(({m,t})=>done(m,t)).length;
   const total = professional ? data.ai.length : topics.length;
   const trackTitle = professional ? professionalTrack : beginnerTrack;
-  main.innerHTML = '<section class="hero"><div class="hero-copy"><h1>QA Automation Mastery</h1><p class="tagline">Choose your move. Master the game of AI quality assurance.</p><p>'+data.weeks.length+' weeks · '+data.modules.length+' modules · '+topics.length+' lessons</p><a class="button" href="#/planner">Start learning →</a></div><div class="chessboard" aria-hidden="true"><span class="queen">♛</span></div></section><section aria-label="Learning tracks"><h2>Choose your track</h2><div class="actions"><a class="button '+(professional?'secondary':'')+'" href="#/">'+beginnerTrack+'</a><a class="button '+(professional?'':'secondary')+'" href="#/track/professional">'+professionalTrack+'</a></div></section><h2>'+trackTitle+'</h2><div class="progress"><strong>Your progress</strong><progress aria-label="Lessons completed" value="'+count+'" max="'+total+'"></progress><span>'+count+' of '+total+' '+(professional?'modules':'lessons')+'</span></div><div class="row"><h2>Learning modules</h2><input aria-label="Search modules and topics" type="search" placeholder="Search modules and topics"></div><div id="results"></div>';
+  main.innerHTML = '<section class="hero"><div class="hero-copy"><h1>QA Automation Mastery</h1><p class="tagline">Choose your move. Master the game of AI quality assurance.</p><p>'+data.weeks.length+' weeks · '+data.modules.length+' modules · '+topics.length+' lessons</p><a class="button" href="#/planner">Start learning →</a></div><div class="chessboard" aria-hidden="true"><span class="queen">♛</span></div></section><section aria-label="Learning tracks"><h2>Choose your track</h2><div class="actions"><a class="button '+(professional?'secondary':'')+'" href="#/">'+beginnerTrack+'</a><a class="button '+(professional?'':'secondary')+'" href="#/track/professional">'+professionalTrack+'</a><a class="button secondary" href="#/track/certification">'+certTrackTitle+'</a></div></section><h2>'+trackTitle+'</h2><div class="progress"><strong>Your progress</strong><progress aria-label="Lessons completed" value="'+count+'" max="'+total+'"></progress><span>'+count+' of '+total+' '+(professional?'modules':'lessons')+'</span></div><div class="row"><h2>Learning modules</h2><input aria-label="Search modules and topics" type="search" placeholder="Search modules and topics"></div><div id="results"></div>';
   const results = document.querySelector('#results');
   function search(query) {
     const q = query.trim().toLowerCase();
@@ -89,10 +91,15 @@ function flashcards(i) {
 }
 function render() {
   const [page,id,topic]=location.hash.replace(/^#\/?/,'').split('/');
-  document.querySelectorAll('nav a').forEach(a=>{if(a.hash===('#/'+(['planner','flashcards'].includes(page)?page:'')))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  const navHash = ['planner','flashcards'].includes(page) ? '#/'+page : (page==='cert' || (page==='track' && id==='certification')) ? '#/track/certification' : '#/';
+  document.querySelectorAll('nav a').forEach(a=>{if(a.hash===navHash)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  const course=(data.certification||[]).find(c=>c.id===id), chapter=course?.chapters.find(c=>c.id===topic);
   const m=data.modules.find(x=>x.id===id),t=m?.topics.find(x=>x.id===topic);
   if(!page)dashboard();
   else if(page==='track' && id==='professional')dashboard(true);
+  else if(page==='track' && id==='certification')certTrack();
+  else if(page==='cert' && course && !topic)certCourse(course);
+  else if(page==='cert' && chapter)certChapter(course,chapter);
   else if(page==='planner')planner();
   else if(page==='flashcards' && (id===undefined || (/^\d+$/.test(id)&&Number(id)<data.cards.length)))flashcards(Number(id||0));
   else if(page==='module' && m && !topic)modulePage(m);
